@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -132,26 +134,21 @@ public:
 
     //! Move assignment in C++11
     GenericMember& operator=(GenericMember&& rhs) RAPIDJSON_NOEXCEPT {
-        return *this = static_cast<GenericMember&>(rhs);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Assignment with move semantics.
     /*! \param rhs Source of the assignment. Its name and value will become a null value after assignment.
     */
     GenericMember& operator=(GenericMember& rhs) RAPIDJSON_NOEXCEPT {
-        if (RAPIDJSON_LIKELY(this != &rhs)) {
-            name = rhs.name;
-            value = rhs.value;
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // swap() for std::sort() and other potential use in STL.
     friend inline void swap(GenericMember& a, GenericMember& b) RAPIDJSON_NOEXCEPT {
-        a.name.Swap(b.name);
-        a.value.Swap(b.value);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     //! Copy constructor is not permitted.
@@ -219,7 +216,9 @@ public:
     /*! Creates an iterator pointing to no element.
         \note All operations, except for comparisons, are undefined on such values.
      */
-    GenericMemberIterator() : ptr_() {}
+    GenericMemberIterator() : ptr_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Iterator conversions to more const
     /*!
@@ -237,34 +236,66 @@ public:
             constructor effectively defines a regular copy-constructor.
             Otherwise, the copy constructor is implicitly defined.
     */
-    GenericMemberIterator(const NonConstIterator & it) : ptr_(it.ptr_) {}
-    Iterator& operator=(const NonConstIterator & it) { ptr_ = it.ptr_; return *this; }
+    GenericMemberIterator(const NonConstIterator & it) : ptr_(it.ptr_) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator& operator=(const NonConstIterator & it) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! @name stepping
     //@{
-    Iterator& operator++(){ ++ptr_; return *this; }
-    Iterator& operator--(){ --ptr_; return *this; }
-    Iterator  operator++(int){ Iterator old(*this); ++ptr_; return old; }
-    Iterator  operator--(int){ Iterator old(*this); --ptr_; return old; }
+    Iterator& operator++(){
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator& operator--(){
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator  operator++(int){
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator  operator--(int){
+    __builtin_trap() /* STUB: not implemented */;
+}
     //@}
 
     //! @name increment/decrement
     //@{
-    Iterator operator+(DifferenceType n) const { return Iterator(ptr_+n); }
-    Iterator operator-(DifferenceType n) const { return Iterator(ptr_-n); }
+    Iterator operator+(DifferenceType n) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator operator-(DifferenceType n) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Iterator& operator+=(DifferenceType n) { ptr_+=n; return *this; }
-    Iterator& operator-=(DifferenceType n) { ptr_-=n; return *this; }
+    Iterator& operator+=(DifferenceType n) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator& operator-=(DifferenceType n) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //@}
 
     //! @name relations
     //@{
-    template <bool Const_> bool operator==(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ == that.ptr_; }
-    template <bool Const_> bool operator!=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ != that.ptr_; }
-    template <bool Const_> bool operator<=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ <= that.ptr_; }
-    template <bool Const_> bool operator>=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ >= that.ptr_; }
-    template <bool Const_> bool operator< (const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ < that.ptr_; }
-    template <bool Const_> bool operator> (const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ > that.ptr_; }
+    template <bool Const_> bool operator==(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <bool Const_> bool operator!=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <bool Const_> bool operator<=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <bool Const_> bool operator>=(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <bool Const_> bool operator< (const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <bool Const_> bool operator> (const GenericMemberIterator<Const_, Encoding, Allocator>& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #ifdef __cpp_lib_three_way_comparison
     template <bool Const_> std::strong_ordering operator<=>(const GenericMemberIterator<Const_, Encoding, Allocator>& that) const { return ptr_ <=> that.ptr_; }
@@ -273,17 +304,27 @@ public:
 
     //! @name dereference
     //@{
-    Reference operator*() const { return *ptr_; }
-    Pointer   operator->() const { return ptr_; }
-    Reference operator[](DifferenceType n) const { return ptr_[n]; }
+    Reference operator*() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Pointer   operator->() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Reference operator[](DifferenceType n) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //@}
 
     //! Distance
-    DifferenceType operator-(ConstIterator that) const { return ptr_-that.ptr_; }
+    DifferenceType operator-(ConstIterator that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     //! Internal constructor from plain pointer
-    explicit GenericMemberIterator(Pointer p) : ptr_(p) {}
+    explicit GenericMemberIterator(Pointer p) : ptr_(p) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     Pointer ptr_; //!< raw pointer
 };
@@ -373,7 +414,9 @@ struct GenericStringRef {
 #endif
     template<SizeType N>
     GenericStringRef(const CharType (&str)[N]) RAPIDJSON_NOEXCEPT
-        : s(str), length(N-1) {}
+        : s(str), length(N-1) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Explicitly create string reference from \c const character pointer
 #ifndef __clang__ // -Wdocumentation
@@ -397,7 +440,9 @@ struct GenericStringRef {
      */
 #endif
     explicit GenericStringRef(const CharType* str)
-        : s(str), length(NotNullStrLen(str)) {}
+        : s(str), length(NotNullStrLen(str)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Create constant string reference from pointer and length
 #ifndef __clang__ // -Wdocumentation
@@ -409,21 +454,26 @@ struct GenericStringRef {
      */
 #endif
     GenericStringRef(const CharType* str, SizeType len)
-        : s(RAPIDJSON_LIKELY(str) ? str : emptyString), length(len) { RAPIDJSON_ASSERT(str != 0 || len == 0u); }
+        : s(RAPIDJSON_LIKELY(str) ? str : emptyString), length(len) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    GenericStringRef(const GenericStringRef& rhs) : s(rhs.s), length(rhs.length) {}
+    GenericStringRef(const GenericStringRef& rhs) : s(rhs.s), length(rhs.length) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! implicit conversion to plain CharType pointer
-    operator const Ch *() const { return s; }
+    operator const Ch *() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const Ch* const s; //!< plain CharType pointer
     const SizeType length; //!< length of the string (excluding the trailing NULL terminator)
 
 private:
     SizeType NotNullStrLen(const CharType* str) {
-        RAPIDJSON_ASSERT(str != 0);
-        return internal::StrLen(str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// Empty string - used when passing in a NULL pointer
     static const Ch emptyString[];
@@ -452,7 +502,7 @@ const CharType GenericStringRef<CharType>::emptyString[] = { CharType() };
 */
 template<typename CharType>
 inline GenericStringRef<CharType> StringRef(const CharType* str) {
-    return GenericStringRef<CharType>(str);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Mark a character pointer as constant string
@@ -472,7 +522,7 @@ inline GenericStringRef<CharType> StringRef(const CharType* str) {
 */
 template<typename CharType>
 inline GenericStringRef<CharType> StringRef(const CharType* str, size_t length) {
-    return GenericStringRef<CharType>(str, SizeType(length));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if RAPIDJSON_HAS_STDSTRING
@@ -490,7 +540,7 @@ inline GenericStringRef<CharType> StringRef(const CharType* str, size_t length) 
 */
 template<typename CharType>
 inline GenericStringRef<CharType> StringRef(const std::basic_string<CharType>& str) {
-    return GenericStringRef<CharType>(str.data(), SizeType(str.size()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 #endif
 
@@ -520,26 +570,50 @@ struct TypeHelper {};
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, bool> {
-    static bool Is(const ValueType& v) { return v.IsBool(); }
-    static bool Get(const ValueType& v) { return v.GetBool(); }
-    static ValueType& Set(ValueType& v, bool data) { return v.SetBool(data); }
-    static ValueType& Set(ValueType& v, bool data, typename ValueType::AllocatorType&) { return v.SetBool(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static bool Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, bool data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, bool data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, int> {
-    static bool Is(const ValueType& v) { return v.IsInt(); }
-    static int Get(const ValueType& v) { return v.GetInt(); }
-    static ValueType& Set(ValueType& v, int data) { return v.SetInt(data); }
-    static ValueType& Set(ValueType& v, int data, typename ValueType::AllocatorType&) { return v.SetInt(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static int Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, int data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, int data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, unsigned> {
-    static bool Is(const ValueType& v) { return v.IsUint(); }
-    static unsigned Get(const ValueType& v) { return v.GetUint(); }
-    static ValueType& Set(ValueType& v, unsigned data) { return v.SetUint(data); }
-    static ValueType& Set(ValueType& v, unsigned data, typename ValueType::AllocatorType&) { return v.SetUint(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static unsigned Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, unsigned data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, unsigned data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 #ifdef _MSC_VER
@@ -564,43 +638,83 @@ struct TypeHelper<ValueType, unsigned long> {
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, int64_t> {
-    static bool Is(const ValueType& v) { return v.IsInt64(); }
-    static int64_t Get(const ValueType& v) { return v.GetInt64(); }
-    static ValueType& Set(ValueType& v, int64_t data) { return v.SetInt64(data); }
-    static ValueType& Set(ValueType& v, int64_t data, typename ValueType::AllocatorType&) { return v.SetInt64(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static int64_t Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, int64_t data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, int64_t data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, uint64_t> {
-    static bool Is(const ValueType& v) { return v.IsUint64(); }
-    static uint64_t Get(const ValueType& v) { return v.GetUint64(); }
-    static ValueType& Set(ValueType& v, uint64_t data) { return v.SetUint64(data); }
-    static ValueType& Set(ValueType& v, uint64_t data, typename ValueType::AllocatorType&) { return v.SetUint64(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static uint64_t Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, uint64_t data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, uint64_t data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, double> {
-    static bool Is(const ValueType& v) { return v.IsDouble(); }
-    static double Get(const ValueType& v) { return v.GetDouble(); }
-    static ValueType& Set(ValueType& v, double data) { return v.SetDouble(data); }
-    static ValueType& Set(ValueType& v, double data, typename ValueType::AllocatorType&) { return v.SetDouble(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static double Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, double data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, double data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, float> {
-    static bool Is(const ValueType& v) { return v.IsFloat(); }
-    static float Get(const ValueType& v) { return v.GetFloat(); }
-    static ValueType& Set(ValueType& v, float data) { return v.SetFloat(data); }
-    static ValueType& Set(ValueType& v, float data, typename ValueType::AllocatorType&) { return v.SetFloat(data); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static float Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, float data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, float data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, const typename ValueType::Ch*> {
     typedef const typename ValueType::Ch* StringType;
-    static bool Is(const ValueType& v) { return v.IsString(); }
-    static StringType Get(const ValueType& v) { return v.GetString(); }
-    static ValueType& Set(ValueType& v, const StringType data) { return v.SetString(typename ValueType::StringRefType(data)); }
-    static ValueType& Set(ValueType& v, const StringType data, typename ValueType::AllocatorType& a) { return v.SetString(data, a); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static StringType Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, const StringType data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, const StringType data, typename ValueType::AllocatorType& a) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 #if RAPIDJSON_HAS_STDSTRING
@@ -616,33 +730,57 @@ struct TypeHelper<ValueType, std::basic_string<typename ValueType::Ch> > {
 template<typename ValueType> 
 struct TypeHelper<ValueType, typename ValueType::Array> {
     typedef typename ValueType::Array ArrayType;
-    static bool Is(const ValueType& v) { return v.IsArray(); }
-    static ArrayType Get(ValueType& v) { return v.GetArray(); }
-    static ValueType& Set(ValueType& v, ArrayType data) { return v = data; }
-    static ValueType& Set(ValueType& v, ArrayType data, typename ValueType::AllocatorType&) { return v = data; }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ArrayType Get(ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, ArrayType data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, ArrayType data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, typename ValueType::ConstArray> {
     typedef typename ValueType::ConstArray ArrayType;
-    static bool Is(const ValueType& v) { return v.IsArray(); }
-    static ArrayType Get(const ValueType& v) { return v.GetArray(); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ArrayType Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, typename ValueType::Object> {
     typedef typename ValueType::Object ObjectType;
-    static bool Is(const ValueType& v) { return v.IsObject(); }
-    static ObjectType Get(ValueType& v) { return v.GetObject(); }
-    static ValueType& Set(ValueType& v, ObjectType data) { return v = data; }
-    static ValueType& Set(ValueType& v, ObjectType data, typename ValueType::AllocatorType&) { return v = data; }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ObjectType Get(ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, ObjectType data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ValueType& Set(ValueType& v, ObjectType data, typename ValueType::AllocatorType&) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename ValueType> 
 struct TypeHelper<ValueType, typename ValueType::ConstObject> {
     typedef typename ValueType::ConstObject ObjectType;
-    static bool Is(const ValueType& v) { return v.IsObject(); }
-    static ObjectType Get(const ValueType& v) { return v.GetObject(); }
+    static bool Is(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static ObjectType Get(const ValueType& v) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 } // namespace internal
@@ -687,7 +825,9 @@ public:
     //@{
 
     //! Default constructor creates a null value.
-    GenericValue() RAPIDJSON_NOEXCEPT : data_() { data_.f.flags = kNullFlag; }
+    GenericValue() RAPIDJSON_NOEXCEPT : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     //! Move constructor in C++11
@@ -718,17 +858,8 @@ public:
         \note Default content for number is zero.
     */
     explicit GenericValue(Type type) RAPIDJSON_NOEXCEPT : data_() {
-        static const uint16_t defaultFlags[] = {
-            kNullFlag, kFalseFlag, kTrueFlag, kObjectFlag, kArrayFlag, kShortStringFlag,
-            kNumberAnyFlag
-        };
-        RAPIDJSON_NOEXCEPT_ASSERT(type >= kNullType && type <= kNumberType);
-        data_.f.flags = defaultFlags[type];
-
-        // Use ShortString to store empty string.
-        if (type == kStringType)
-            data_.ss.SetLength(0);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Explicit copy constructor (with allocator)
     /*! Creates a copy of a Value by using the given Allocator
@@ -740,35 +871,8 @@ public:
     */
     template <typename SourceAllocator>
     GenericValue(const GenericValue<Encoding,SourceAllocator>& rhs, Allocator& allocator, bool copyConstStrings = false) {
-        switch (rhs.GetType()) {
-        case kObjectType:
-            DoCopyMembers(rhs, allocator, copyConstStrings);
-            break;
-        case kArrayType: {
-                SizeType count = rhs.data_.a.size;
-                GenericValue* le = reinterpret_cast<GenericValue*>(allocator.Malloc(count * sizeof(GenericValue)));
-                const GenericValue<Encoding,SourceAllocator>* re = rhs.GetElementsPointer();
-                for (SizeType i = 0; i < count; i++)
-                    new (&le[i]) GenericValue(re[i], allocator, copyConstStrings);
-                data_.f.flags = kArrayFlag;
-                data_.a.size = data_.a.capacity = count;
-                SetElementsPointer(le);
-            }
-            break;
-        case kStringType:
-            if (rhs.data_.f.flags == kConstStringFlag && !copyConstStrings) {
-                data_.f.flags = rhs.data_.f.flags;
-                data_  = *reinterpret_cast<const Data*>(&rhs.data_);
-            }
-            else
-                SetStringRaw(StringRef(rhs.GetString(), rhs.GetStringLength()), allocator);
-            break;
-        default:
-            data_.f.flags = rhs.data_.f.flags;
-            data_  = *reinterpret_cast<const Data*>(&rhs.data_);
-            break;
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for boolean value.
     /*! \param b Boolean value
@@ -783,73 +887,66 @@ public:
     explicit GenericValue(bool b) RAPIDJSON_NOEXCEPT
 #endif
         : data_() {
-            // safe-guard against failing SFINAE
-            RAPIDJSON_STATIC_ASSERT((internal::IsSame<bool,T>::Value));
-            data_.f.flags = b ? kTrueFlag : kFalseFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for int value.
     explicit GenericValue(int i) RAPIDJSON_NOEXCEPT : data_() {
-        data_.n.i64 = i;
-        data_.f.flags = (i >= 0) ? (kNumberIntFlag | kUintFlag | kUint64Flag) : kNumberIntFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for unsigned value.
     explicit GenericValue(unsigned u) RAPIDJSON_NOEXCEPT : data_() {
-        data_.n.u64 = u; 
-        data_.f.flags = (u & 0x80000000) ? kNumberUintFlag : (kNumberUintFlag | kIntFlag | kInt64Flag);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for int64_t value.
     explicit GenericValue(int64_t i64) RAPIDJSON_NOEXCEPT : data_() {
-        data_.n.i64 = i64;
-        data_.f.flags = kNumberInt64Flag;
-        if (i64 >= 0) {
-            data_.f.flags |= kNumberUint64Flag;
-            if (!(static_cast<uint64_t>(i64) & RAPIDJSON_UINT64_C2(0xFFFFFFFF, 0x00000000)))
-                data_.f.flags |= kUintFlag;
-            if (!(static_cast<uint64_t>(i64) & RAPIDJSON_UINT64_C2(0xFFFFFFFF, 0x80000000)))
-                data_.f.flags |= kIntFlag;
-        }
-        else if (i64 >= static_cast<int64_t>(RAPIDJSON_UINT64_C2(0xFFFFFFFF, 0x80000000)))
-            data_.f.flags |= kIntFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for uint64_t value.
     explicit GenericValue(uint64_t u64) RAPIDJSON_NOEXCEPT : data_() {
-        data_.n.u64 = u64;
-        data_.f.flags = kNumberUint64Flag;
-        if (!(u64 & RAPIDJSON_UINT64_C2(0x80000000, 0x00000000)))
-            data_.f.flags |= kInt64Flag;
-        if (!(u64 & RAPIDJSON_UINT64_C2(0xFFFFFFFF, 0x00000000)))
-            data_.f.flags |= kUintFlag;
-        if (!(u64 & RAPIDJSON_UINT64_C2(0xFFFFFFFF, 0x80000000)))
-            data_.f.flags |= kIntFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for double value.
-    explicit GenericValue(double d) RAPIDJSON_NOEXCEPT : data_() { data_.n.d = d; data_.f.flags = kNumberDoubleFlag; }
+    explicit GenericValue(double d) RAPIDJSON_NOEXCEPT : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for float value.
-    explicit GenericValue(float f) RAPIDJSON_NOEXCEPT : data_() { data_.n.d = static_cast<double>(f); data_.f.flags = kNumberDoubleFlag; }
+    explicit GenericValue(float f) RAPIDJSON_NOEXCEPT : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for constant string (i.e. do not make a copy of string)
-    GenericValue(const Ch* s, SizeType length) RAPIDJSON_NOEXCEPT : data_() { SetStringRaw(StringRef(s, length)); }
+    GenericValue(const Ch* s, SizeType length) RAPIDJSON_NOEXCEPT : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for constant string (i.e. do not make a copy of string)
-    explicit GenericValue(StringRefType s) RAPIDJSON_NOEXCEPT : data_() { SetStringRaw(s); }
+    explicit GenericValue(StringRefType s) RAPIDJSON_NOEXCEPT : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for copy-string (i.e. do make a copy of string)
-    GenericValue(const Ch* s, SizeType length, Allocator& allocator) : data_() { SetStringRaw(StringRef(s, length), allocator); }
+    GenericValue(const Ch* s, SizeType length, Allocator& allocator) : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for copy-string (i.e. do make a copy of string)
-    GenericValue(const Ch*s, Allocator& allocator) : data_() { SetStringRaw(StringRef(s), allocator); }
+    GenericValue(const Ch*s, Allocator& allocator) : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Constructor for copy-string from a string object (i.e. do make a copy of string)
     /*! \note Requires the definition of the preprocessor symbol \ref RAPIDJSON_HAS_STDSTRING.
      */
-    GenericValue(const std::basic_string<Ch>& s, Allocator& allocator) : data_() { SetStringRaw(StringRef(s), allocator); }
+    GenericValue(const std::basic_string<Ch>& s, Allocator& allocator) : data_() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Constructor for Array.
@@ -859,9 +956,8 @@ public:
         \note the source array is moved into this value and the sourec array becomes empty.
     */
     GenericValue(Array a) RAPIDJSON_NOEXCEPT : data_(a.value_.data_) {
-        a.value_.data_ = Data();
-        a.value_.data_.f.flags = kArrayFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor for Object.
     /*!
@@ -870,9 +966,8 @@ public:
         \note the source object is moved into this value and the sourec object becomes empty.
     */
     GenericValue(Object o) RAPIDJSON_NOEXCEPT : data_(o.value_.data_) {
-        o.value_.data_ = Data();
-        o.value_.data_.f.flags = kObjectFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Destructor.
     /*! Need to destruct elements of array, members of object, or copy-string.
@@ -919,23 +1014,14 @@ public:
     /*! \param rhs Source of the assignment. It will become a null value after assignment.
     */
     GenericValue& operator=(GenericValue& rhs) RAPIDJSON_NOEXCEPT {
-        if (RAPIDJSON_LIKELY(this != &rhs)) {
-            // Can't destroy "this" before assigning "rhs", otherwise "rhs"
-            // could be used after free if it's an sub-Value of "this",
-            // hence the temporary danse.
-            GenericValue temp;
-            temp.RawAssign(rhs);
-            this->~GenericValue();
-            RawAssign(temp);
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     //! Move assignment in C++11
     GenericValue& operator=(GenericValue&& rhs) RAPIDJSON_NOEXCEPT {
-        return *this = rhs.Move();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Assignment of constant string reference (no copy)
@@ -944,9 +1030,8 @@ public:
         \see GenericStringRef, operator=(T)
     */
     GenericValue& operator=(StringRefType str) RAPIDJSON_NOEXCEPT {
-        GenericValue s(str);
-        return *this = s;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Assignment with primitive types.
     /*! \tparam T Either \ref Type, \c int, \c unsigned, \c int64_t, \c uint64_t
@@ -963,9 +1048,8 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::IsPointer<T>), (GenericValue&))
     operator=(T value) {
-        GenericValue v(value);
-        return *this = v;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Deep-copy assignment from Value
     /*! Assigns a \b copy of the Value to the current Value object
@@ -976,11 +1060,8 @@ public:
      */
     template <typename SourceAllocator>
     GenericValue& CopyFrom(const GenericValue<Encoding, SourceAllocator>& rhs, Allocator& allocator, bool copyConstStrings = false) {
-        RAPIDJSON_ASSERT(static_cast<void*>(this) != static_cast<void const*>(&rhs));
-        this->~GenericValue();
-        new (this) GenericValue(rhs, allocator, copyConstStrings);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Exchange the contents of this value with those of other.
     /*!
@@ -988,12 +1069,8 @@ public:
         \note Constant complexity.
     */
     GenericValue& Swap(GenericValue& other) RAPIDJSON_NOEXCEPT {
-        GenericValue temp;
-        temp.RawAssign(*this);
-        RawAssign(other);
-        other.RawAssign(temp);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! free-standing swap function helper
     /*!
@@ -1007,11 +1084,15 @@ public:
         \endcode
         \see Swap()
      */
-    friend inline void swap(GenericValue& a, GenericValue& b) RAPIDJSON_NOEXCEPT { a.Swap(b); }
+    friend inline void swap(GenericValue& a, GenericValue& b) RAPIDJSON_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Prepare Value for move semantics
     /*! \return *this */
-    GenericValue& Move() RAPIDJSON_NOEXCEPT { return *this; }
+    GenericValue& Move() RAPIDJSON_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //@}
 
     //!@name Equal-to and not-equal-to operators
@@ -1023,160 +1104,149 @@ public:
     */
     template <typename SourceAllocator>
     bool operator==(const GenericValue<Encoding, SourceAllocator>& rhs) const {
-        typedef GenericValue<Encoding, SourceAllocator> RhsType;
-        if (GetType() != rhs.GetType())
-            return false;
-
-        switch (GetType()) {
-        case kObjectType: // Warning: O(n^2) inner-loop
-            if (data_.o.size != rhs.data_.o.size)
-                return false;           
-            for (ConstMemberIterator lhsMemberItr = MemberBegin(); lhsMemberItr != MemberEnd(); ++lhsMemberItr) {
-                typename RhsType::ConstMemberIterator rhsMemberItr = rhs.FindMember(lhsMemberItr->name);
-                if (rhsMemberItr == rhs.MemberEnd() || (!(lhsMemberItr->value == rhsMemberItr->value)))
-                    return false;
-            }
-            return true;
-            
-        case kArrayType:
-            if (data_.a.size != rhs.data_.a.size)
-                return false;
-            for (SizeType i = 0; i < data_.a.size; i++)
-                if (!((*this)[i] == rhs[i]))
-                    return false;
-            return true;
-
-        case kStringType:
-            return StringEqual(rhs);
-
-        case kNumberType:
-            if (IsDouble() || rhs.IsDouble()) {
-                double a = GetDouble();     // May convert from integer to double.
-                double b = rhs.GetDouble(); // Ditto
-                return a >= b && a <= b;    // Prevent -Wfloat-equal
-            }
-            else
-                return data_.n.u64 == rhs.data_.n.u64;
-
-        default:
-            return true;
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Equal-to operator with const C-string pointer
-    bool operator==(const Ch* rhs) const { return *this == GenericValue(StringRef(rhs)); }
+    bool operator==(const Ch* rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Equal-to operator with string object
     /*! \note Requires the definition of the preprocessor symbol \ref RAPIDJSON_HAS_STDSTRING.
      */
-    bool operator==(const std::basic_string<Ch>& rhs) const { return *this == GenericValue(StringRef(rhs)); }
+    bool operator==(const std::basic_string<Ch>& rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Equal-to operator with primitive types
     /*! \tparam T Either \ref Type, \c int, \c unsigned, \c int64_t, \c uint64_t, \c double, \c true, \c false
     */
-    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>,internal::IsGenericValue<T> >), (bool)) operator==(const T& rhs) const { return *this == GenericValue(rhs); }
+    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>,internal::IsGenericValue<T> >), (bool)) operator==(const T& rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #ifndef __cpp_impl_three_way_comparison
     //! Not-equal-to operator
     /*! \return !(*this == rhs)
      */
     template <typename SourceAllocator>
-    bool operator!=(const GenericValue<Encoding, SourceAllocator>& rhs) const { return !(*this == rhs); }
+    bool operator!=(const GenericValue<Encoding, SourceAllocator>& rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Not-equal-to operator with const C-string pointer
-    bool operator!=(const Ch* rhs) const { return !(*this == rhs); }
+    bool operator!=(const Ch* rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Not-equal-to operator with arbitrary types
     /*! \return !(*this == rhs)
      */
-    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator!=(const T& rhs) const { return !(*this == rhs); }
+    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator!=(const T& rhs) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Equal-to operator with arbitrary types (symmetric version)
     /*! \return (rhs == lhs)
      */
-    template <typename T> friend RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator==(const T& lhs, const GenericValue& rhs) { return rhs == lhs; }
+    template <typename T> friend RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator==(const T& lhs, const GenericValue& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Not-Equal-to operator with arbitrary types (symmetric version)
     /*! \return !(rhs == lhs)
      */
-    template <typename T> friend RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator!=(const T& lhs, const GenericValue& rhs) { return !(rhs == lhs); }
+    template <typename T> friend RAPIDJSON_DISABLEIF_RETURN((internal::IsGenericValue<T>), (bool)) operator!=(const T& lhs, const GenericValue& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //@}
 #endif
 
     //!@name Type
     //@{
 
-    Type GetType()  const { return static_cast<Type>(data_.f.flags & kTypeMask); }
-    bool IsNull()   const { return data_.f.flags == kNullFlag; }
-    bool IsFalse()  const { return data_.f.flags == kFalseFlag; }
-    bool IsTrue()   const { return data_.f.flags == kTrueFlag; }
-    bool IsBool()   const { return (data_.f.flags & kBoolFlag) != 0; }
-    bool IsObject() const { return data_.f.flags == kObjectFlag; }
-    bool IsArray()  const { return data_.f.flags == kArrayFlag; }
-    bool IsNumber() const { return (data_.f.flags & kNumberFlag) != 0; }
-    bool IsInt()    const { return (data_.f.flags & kIntFlag) != 0; }
-    bool IsUint()   const { return (data_.f.flags & kUintFlag) != 0; }
-    bool IsInt64()  const { return (data_.f.flags & kInt64Flag) != 0; }
-    bool IsUint64() const { return (data_.f.flags & kUint64Flag) != 0; }
-    bool IsDouble() const { return (data_.f.flags & kDoubleFlag) != 0; }
-    bool IsString() const { return (data_.f.flags & kStringFlag) != 0; }
+    Type GetType()  const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsNull()   const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsFalse()  const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsTrue()   const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsBool()   const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsObject() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsArray()  const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsNumber() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsInt()    const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsUint()   const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsInt64()  const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsUint64() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsDouble() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsString() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Checks whether a number can be losslessly converted to a double.
     bool IsLosslessDouble() const {
-        if (!IsNumber()) return false;
-        if (IsUint64()) {
-            uint64_t u = GetUint64();
-            volatile double d = static_cast<double>(u);
-            return (d >= 0.0)
-                && (d < static_cast<double>((std::numeric_limits<uint64_t>::max)()))
-                && (u == static_cast<uint64_t>(d));
-        }
-        if (IsInt64()) {
-            int64_t i = GetInt64();
-            volatile double d = static_cast<double>(i);
-            return (d >= static_cast<double>((std::numeric_limits<int64_t>::min)()))
-                && (d < static_cast<double>((std::numeric_limits<int64_t>::max)()))
-                && (i == static_cast<int64_t>(d));
-        }
-        return true; // double, int, uint are always lossless
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Checks whether a number is a float (possible lossy).
     bool IsFloat() const  {
-        if ((data_.f.flags & kDoubleFlag) == 0)
-            return false;
-        double d = GetDouble();
-        return d >= -3.4028234e38 && d <= 3.4028234e38;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     // Checks whether a number can be losslessly converted to a float.
     bool IsLosslessFloat() const {
-        if (!IsNumber()) return false;
-        double a = GetDouble();
-        if (a < static_cast<double>(-(std::numeric_limits<float>::max)())
-                || a > static_cast<double>((std::numeric_limits<float>::max)()))
-            return false;
-        double b = static_cast<double>(static_cast<float>(a));
-        return a >= b && a <= b;    // Prevent -Wfloat-equal
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
     //!@name Null
     //@{
 
-    GenericValue& SetNull() { this->~GenericValue(); new (this) GenericValue(); return *this; }
+    GenericValue& SetNull() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
     //!@name Bool
     //@{
 
-    bool GetBool() const { RAPIDJSON_ASSERT(IsBool()); return data_.f.flags == kTrueFlag; }
+    bool GetBool() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //!< Set boolean value
     /*! \post IsBool() == true */
-    GenericValue& SetBool(bool b) { this->~GenericValue(); new (this) GenericValue(b); return *this; }
+    GenericValue& SetBool(bool b) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
@@ -1185,16 +1255,24 @@ public:
 
     //! Set this value as an empty object.
     /*! \post IsObject() == true */
-    GenericValue& SetObject() { this->~GenericValue(); new (this) GenericValue(kObjectType); return *this; }
+    GenericValue& SetObject() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the number of members in the object.
-    SizeType MemberCount() const { RAPIDJSON_ASSERT(IsObject()); return data_.o.size; }
+    SizeType MemberCount() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the capacity of object.
-    SizeType MemberCapacity() const { RAPIDJSON_ASSERT(IsObject()); return data_.o.capacity; }
+    SizeType MemberCapacity() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Check whether the object is empty.
-    bool ObjectEmpty() const { RAPIDJSON_ASSERT(IsObject()); return data_.o.size == 0; }
+    bool ObjectEmpty() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get a value from an object associated with the name.
     /*! \pre IsObject() == true
@@ -1207,11 +1285,12 @@ public:
     */
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >),(GenericValue&)) operator[](T* name) {
-        GenericValue n(StringRef(name));
-        return (*this)[n];
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     template <typename T>
-    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >),(const GenericValue&)) operator[](T* name) const { return const_cast<GenericValue&>(*this)[name]; }
+    RAPIDJSON_DISABLEIF_RETURN((internal::NotExpr<internal::IsSame<typename internal::RemoveConst<T>::Type, Ch> >),(const GenericValue&)) operator[](T* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get a value from an object associated with the name.
     /*! \pre IsObject() == true
@@ -1224,57 +1303,43 @@ public:
     */
     template <typename SourceAllocator>
     GenericValue& operator[](const GenericValue<Encoding, SourceAllocator>& name) {
-        MemberIterator member = FindMember(name);
-        if (member != MemberEnd())
-            return member->value;
-        else {
-            RAPIDJSON_ASSERT(false);    // see above note
-
-#if RAPIDJSON_HAS_CXX11
-            // Use thread-local storage to prevent races between threads.
-            // Use static buffer and placement-new to prevent destruction, with
-            // alignas() to ensure proper alignment.
-            alignas(GenericValue) thread_local static char buffer[sizeof(GenericValue)];
-            return *new (buffer) GenericValue();
-#elif defined(_MSC_VER) && _MSC_VER < 1900
-            // There's no way to solve both thread locality and proper alignment
-            // simultaneously.
-            __declspec(thread) static char buffer[sizeof(GenericValue)];
-            return *new (buffer) GenericValue();
-#elif defined(__GNUC__) || defined(__clang__)
-            // This will generate -Wexit-time-destructors in clang, but that's
-            // better than having under-alignment.
-            __thread static GenericValue buffer;
-            return buffer;
-#else
-            // Don't know what compiler this is, so don't know how to ensure
-            // thread-locality.
-            static GenericValue buffer;
-            return buffer;
-#endif
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     template <typename SourceAllocator>
-    const GenericValue& operator[](const GenericValue<Encoding, SourceAllocator>& name) const { return const_cast<GenericValue&>(*this)[name]; }
+    const GenericValue& operator[](const GenericValue<Encoding, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Get a value from an object associated with name (string object).
-    GenericValue& operator[](const std::basic_string<Ch>& name) { return (*this)[GenericValue(StringRef(name))]; }
-    const GenericValue& operator[](const std::basic_string<Ch>& name) const { return (*this)[GenericValue(StringRef(name))]; }
+    GenericValue& operator[](const std::basic_string<Ch>& name) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    const GenericValue& operator[](const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Const member iterator
     /*! \pre IsObject() == true */
-    ConstMemberIterator MemberBegin() const { RAPIDJSON_ASSERT(IsObject()); return ConstMemberIterator(GetMembersPointer()); }
+    ConstMemberIterator MemberBegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Const \em past-the-end member iterator
     /*! \pre IsObject() == true */
-    ConstMemberIterator MemberEnd() const   { RAPIDJSON_ASSERT(IsObject()); return ConstMemberIterator(GetMembersPointer() + data_.o.size); }
+    ConstMemberIterator MemberEnd() const   {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Member iterator
     /*! \pre IsObject() == true */
-    MemberIterator MemberBegin()            { RAPIDJSON_ASSERT(IsObject()); return MemberIterator(GetMembersPointer()); }
+    MemberIterator MemberBegin()            {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! \em Past-the-end member iterator
     /*! \pre IsObject() == true */
-    MemberIterator MemberEnd()              { RAPIDJSON_ASSERT(IsObject()); return MemberIterator(GetMembersPointer() + data_.o.size); }
+    MemberIterator MemberEnd()              {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Request the object to have enough capacity to store members.
     /*! \param newCapacity  The capacity that the object at least need to have.
@@ -1283,10 +1348,8 @@ public:
         \note Linear time complexity.
     */
     GenericValue& MemberReserve(SizeType newCapacity, Allocator &allocator) {
-        RAPIDJSON_ASSERT(IsObject());
-        DoReserveMembers(newCapacity, allocator);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Check whether a member exists in the object.
     /*!
@@ -1296,7 +1359,9 @@ public:
         \note It is better to use FindMember() directly if you need the obtain the value as well.
         \note Linear time complexity.
     */
-    bool HasMember(const Ch* name) const { return FindMember(name) != MemberEnd(); }
+    bool HasMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Check whether a member exists in the object with string object.
@@ -1307,7 +1372,9 @@ public:
         \note It is better to use FindMember() directly if you need the obtain the value as well.
         \note Linear time complexity.
     */
-    bool HasMember(const std::basic_string<Ch>& name) const { return FindMember(name) != MemberEnd(); }
+    bool HasMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Check whether a member exists in the object with GenericValue name.
@@ -1320,7 +1387,9 @@ public:
         \note Linear time complexity.
     */
     template <typename SourceAllocator>
-    bool HasMember(const GenericValue<Encoding, SourceAllocator>& name) const { return FindMember(name) != MemberEnd(); }
+    bool HasMember(const GenericValue<Encoding, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Find member by name.
     /*!
@@ -1335,11 +1404,12 @@ public:
         \note Linear time complexity.
     */
     MemberIterator FindMember(const Ch* name) {
-        GenericValue n(StringRef(name));
-        return FindMember(n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    ConstMemberIterator FindMember(const Ch* name) const { return const_cast<GenericValue&>(*this).FindMember(name); }
+    ConstMemberIterator FindMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Find member by name.
     /*!
@@ -1356,11 +1426,11 @@ public:
     */
     template <typename SourceAllocator>
     MemberIterator FindMember(const GenericValue<Encoding, SourceAllocator>& name) {
-        RAPIDJSON_ASSERT(IsObject());
-        RAPIDJSON_ASSERT(name.IsString());
-        return DoFindMember(name);
-    }
-    template <typename SourceAllocator> ConstMemberIterator FindMember(const GenericValue<Encoding, SourceAllocator>& name) const { return const_cast<GenericValue&>(*this).FindMember(name); }
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename SourceAllocator> ConstMemberIterator FindMember(const GenericValue<Encoding, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Find member by string object name.
@@ -1370,8 +1440,12 @@ public:
         \return Iterator to member, if it exists.
             Otherwise returns \ref MemberEnd().
     */
-    MemberIterator FindMember(const std::basic_string<Ch>& name) { return FindMember(GenericValue(StringRef(name))); }
-    ConstMemberIterator FindMember(const std::basic_string<Ch>& name) const { return FindMember(GenericValue(StringRef(name))); }
+    MemberIterator FindMember(const std::basic_string<Ch>& name) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ConstMemberIterator FindMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Add a member (name-value pair) to the object.
@@ -1385,11 +1459,8 @@ public:
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(GenericValue& name, GenericValue& value, Allocator& allocator) {
-        RAPIDJSON_ASSERT(IsObject());
-        RAPIDJSON_ASSERT(name.IsString());
-        DoAddMember(name, value, allocator);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Add a constant string value as member (name-value pair) to the object.
     /*! \param name A string value as name of member.
@@ -1401,9 +1472,8 @@ public:
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(GenericValue& name, StringRefType value, Allocator& allocator) {
-        GenericValue v(value);
-        return AddMember(name, v, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Add a string object as member (name-value pair) to the object.
@@ -1416,9 +1486,8 @@ public:
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(GenericValue& name, std::basic_string<Ch>& value, Allocator& allocator) {
-        GenericValue v(value, allocator);
-        return AddMember(name, v, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Add any primitive value as member (name-value pair) to the object.
@@ -1441,24 +1510,22 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericValue&))
     AddMember(GenericValue& name, T value, Allocator& allocator) {
-        GenericValue v(value);
-        return AddMember(name, v, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     GenericValue& AddMember(GenericValue&& name, GenericValue&& value, Allocator& allocator) {
-        return AddMember(name, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     GenericValue& AddMember(GenericValue&& name, GenericValue& value, Allocator& allocator) {
-        return AddMember(name, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     GenericValue& AddMember(GenericValue& name, GenericValue&& value, Allocator& allocator) {
-        return AddMember(name, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     GenericValue& AddMember(StringRefType name, GenericValue&& value, Allocator& allocator) {
-        GenericValue n(name);
-        return AddMember(n, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif // RAPIDJSON_HAS_CXX11_RVALUE_REFS
 
 
@@ -1473,9 +1540,8 @@ public:
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(StringRefType name, GenericValue& value, Allocator& allocator) {
-        GenericValue n(name);
-        return AddMember(n, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Add a constant string value as member (name-value pair) to the object.
     /*! \param name A constant string reference as name of member.
@@ -1487,9 +1553,8 @@ public:
         \note Amortized Constant time complexity.
     */
     GenericValue& AddMember(StringRefType name, StringRefType value, Allocator& allocator) {
-        GenericValue v(value);
-        return AddMember(name, v, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Add any primitive value as member (name-value pair) to the object.
     /*! \tparam T Either \ref Type, \c int, \c unsigned, \c int64_t, \c uint64_t
@@ -1511,18 +1576,16 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericValue&))
     AddMember(StringRefType name, T value, Allocator& allocator) {
-        GenericValue n(name);
-        return AddMember(n, value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove all members in the object.
     /*! This function do not deallocate memory in the object, i.e. the capacity is unchanged.
         \note Linear time complexity.
     */
     void RemoveAllMembers() {
-        RAPIDJSON_ASSERT(IsObject()); 
-        DoClearMembers();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove a member in object by its name.
     /*! \param name Name of member to be removed.
@@ -1533,24 +1596,19 @@ public:
         \note Linear time complexity.
     */
     bool RemoveMember(const Ch* name) {
-        GenericValue n(StringRef(name));
-        return RemoveMember(n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
-    bool RemoveMember(const std::basic_string<Ch>& name) { return RemoveMember(GenericValue(StringRef(name))); }
+    bool RemoveMember(const std::basic_string<Ch>& name) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     template <typename SourceAllocator>
     bool RemoveMember(const GenericValue<Encoding, SourceAllocator>& name) {
-        MemberIterator m = FindMember(name);
-        if (m != MemberEnd()) {
-            RemoveMember(m);
-            return true;
-        }
-        else
-            return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove a member in object by iterator.
     /*! \param m member iterator (obtained by FindMember() or MemberBegin()).
@@ -1561,12 +1619,8 @@ public:
         \note Constant time complexity.
     */
     MemberIterator RemoveMember(MemberIterator m) {
-        RAPIDJSON_ASSERT(IsObject());
-        RAPIDJSON_ASSERT(data_.o.size > 0);
-        RAPIDJSON_ASSERT(GetMembersPointer() != 0);
-        RAPIDJSON_ASSERT(m >= MemberBegin() && m < MemberEnd());
-        return DoRemoveMember(m);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove a member from an object by iterator.
     /*! \param pos iterator to the member to remove
@@ -1578,8 +1632,8 @@ public:
         \note Linear time complexity.
     */
     MemberIterator EraseMember(ConstMemberIterator pos) {
-        return EraseMember(pos, pos +1);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove members in the range [first, last) from an object.
     /*! \param first iterator to the first member to remove
@@ -1591,14 +1645,8 @@ public:
         \note Linear time complexity.
     */
     MemberIterator EraseMember(ConstMemberIterator first, ConstMemberIterator last) {
-        RAPIDJSON_ASSERT(IsObject());
-        RAPIDJSON_ASSERT(data_.o.size > 0);
-        RAPIDJSON_ASSERT(GetMembersPointer() != 0);
-        RAPIDJSON_ASSERT(first >= MemberBegin());
-        RAPIDJSON_ASSERT(first <= last);
-        RAPIDJSON_ASSERT(last <= MemberEnd());
-        return DoEraseMembers(first, last);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Erase a member in object by its name.
     /*! \param name Name of member to be removed.
@@ -1606,29 +1654,32 @@ public:
         \note Linear time complexity.
     */
     bool EraseMember(const Ch* name) {
-        GenericValue n(StringRef(name));
-        return EraseMember(n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
-    bool EraseMember(const std::basic_string<Ch>& name) { return EraseMember(GenericValue(StringRef(name))); }
+    bool EraseMember(const std::basic_string<Ch>& name) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     template <typename SourceAllocator>
     bool EraseMember(const GenericValue<Encoding, SourceAllocator>& name) {
-        MemberIterator m = FindMember(name);
-        if (m != MemberEnd()) {
-            EraseMember(m);
-            return true;
-        }
-        else
-            return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Object GetObject() { RAPIDJSON_ASSERT(IsObject()); return Object(*this); }
-    Object GetObj() { RAPIDJSON_ASSERT(IsObject()); return Object(*this); }
-    ConstObject GetObject() const { RAPIDJSON_ASSERT(IsObject()); return ConstObject(*this); }
-    ConstObject GetObj() const { RAPIDJSON_ASSERT(IsObject()); return ConstObject(*this); }
+    Object GetObject() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Object GetObj() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ConstObject GetObject() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ConstObject GetObj() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
@@ -1637,28 +1688,32 @@ public:
 
     //! Set this value as an empty array.
     /*! \post IsArray == true */
-    GenericValue& SetArray() { this->~GenericValue(); new (this) GenericValue(kArrayType); return *this; }
+    GenericValue& SetArray() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the number of elements in array.
-    SizeType Size() const { RAPIDJSON_ASSERT(IsArray()); return data_.a.size; }
+    SizeType Size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the capacity of array.
-    SizeType Capacity() const { RAPIDJSON_ASSERT(IsArray()); return data_.a.capacity; }
+    SizeType Capacity() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Check whether the array is empty.
-    bool Empty() const { RAPIDJSON_ASSERT(IsArray()); return data_.a.size == 0; }
+    bool Empty() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove all elements in the array.
     /*! This function do not deallocate memory in the array, i.e. the capacity is unchanged.
         \note Linear time complexity.
     */
     void Clear() {
-        RAPIDJSON_ASSERT(IsArray()); 
-        GenericValue* e = GetElementsPointer();
-        for (GenericValue* v = e; v != e + data_.a.size; ++v)
-            v->~GenericValue();
-        data_.a.size = 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get an element from array by index.
     /*! \pre IsArray() == true
@@ -1666,24 +1721,32 @@ public:
         \see operator[](T*)
     */
     GenericValue& operator[](SizeType index) {
-        RAPIDJSON_ASSERT(IsArray());
-        RAPIDJSON_ASSERT(index < data_.a.size);
-        return GetElementsPointer()[index];
-    }
-    const GenericValue& operator[](SizeType index) const { return const_cast<GenericValue&>(*this)[index]; }
+    __builtin_trap() /* STUB: not implemented */;
+}
+    const GenericValue& operator[](SizeType index) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Element iterator
     /*! \pre IsArray() == true */
-    ValueIterator Begin() { RAPIDJSON_ASSERT(IsArray()); return GetElementsPointer(); }
+    ValueIterator Begin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! \em Past-the-end element iterator
     /*! \pre IsArray() == true */
-    ValueIterator End() { RAPIDJSON_ASSERT(IsArray()); return GetElementsPointer() + data_.a.size; }
+    ValueIterator End() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Constant element iterator
     /*! \pre IsArray() == true */
-    ConstValueIterator Begin() const { return const_cast<GenericValue&>(*this).Begin(); }
+    ConstValueIterator Begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Constant \em past-the-end element iterator
     /*! \pre IsArray() == true */
-    ConstValueIterator End() const { return const_cast<GenericValue&>(*this).End(); }
+    ConstValueIterator End() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Request the array to have enough capacity to store elements.
     /*! \param newCapacity  The capacity that the array at least need to have.
@@ -1692,13 +1755,8 @@ public:
         \note Linear time complexity.
     */
     GenericValue& Reserve(SizeType newCapacity, Allocator &allocator) {
-        RAPIDJSON_ASSERT(IsArray());
-        if (newCapacity > data_.a.capacity) {
-            SetElementsPointer(reinterpret_cast<GenericValue*>(allocator.Realloc(GetElementsPointer(), data_.a.capacity * sizeof(GenericValue), newCapacity * sizeof(GenericValue))));
-            data_.a.capacity = newCapacity;
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Append a GenericValue at the end of the array.
     /*! \param value        Value to be appended.
@@ -1711,17 +1769,13 @@ public:
         \note Amortized constant time complexity.
     */
     GenericValue& PushBack(GenericValue& value, Allocator& allocator) {
-        RAPIDJSON_ASSERT(IsArray());
-        if (data_.a.size >= data_.a.capacity)
-            Reserve(data_.a.capacity == 0 ? kDefaultArrayCapacity : (data_.a.capacity + (data_.a.capacity + 1) / 2), allocator);
-        GetElementsPointer()[data_.a.size++].RawAssign(value);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     GenericValue& PushBack(GenericValue&& value, Allocator& allocator) {
-        return PushBack(value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif // RAPIDJSON_HAS_CXX11_RVALUE_REFS
 
     //! Append a constant string reference at the end of the array.
@@ -1734,8 +1788,8 @@ public:
         \see GenericStringRef
     */
     GenericValue& PushBack(StringRefType value, Allocator& allocator) {
-        return (*this).template PushBack<StringRefType>(value, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Append a primitive value at the end of the array.
     /*! \tparam T Either \ref Type, \c int, \c unsigned, \c int64_t, \c uint64_t
@@ -1757,20 +1811,16 @@ public:
     template <typename T>
     RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericValue&))
     PushBack(T value, Allocator& allocator) {
-        GenericValue v(value);
-        return PushBack(v, allocator);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove the last element in the array.
     /*!
         \note Constant time complexity.
     */
     GenericValue& PopBack() {
-        RAPIDJSON_ASSERT(IsArray());
-        RAPIDJSON_ASSERT(!Empty());
-        GetElementsPointer()[--data_.a.size].~GenericValue();
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove an element of array by iterator.
     /*!
@@ -1780,8 +1830,8 @@ public:
         \note Linear time complexity.
     */
     ValueIterator Erase(ConstValueIterator pos) {
-        return Erase(pos, pos + 1);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Remove elements in the range [first, last) of the array.
     /*!
@@ -1792,70 +1842,82 @@ public:
         \note Linear time complexity.
     */
     ValueIterator Erase(ConstValueIterator first, ConstValueIterator last) {
-        RAPIDJSON_ASSERT(IsArray());
-        RAPIDJSON_ASSERT(data_.a.size > 0);
-        RAPIDJSON_ASSERT(GetElementsPointer() != 0);
-        RAPIDJSON_ASSERT(first >= Begin());
-        RAPIDJSON_ASSERT(first <= last);
-        RAPIDJSON_ASSERT(last <= End());
-        ValueIterator pos = Begin() + (first - Begin());
-        for (ValueIterator itr = pos; itr != last; ++itr)
-            itr->~GenericValue();
-        std::memmove(static_cast<void*>(pos), last, static_cast<size_t>(End() - last) * sizeof(GenericValue));
-        data_.a.size -= static_cast<SizeType>(last - first);
-        return pos;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Array GetArray() { RAPIDJSON_ASSERT(IsArray()); return Array(*this); }
-    ConstArray GetArray() const { RAPIDJSON_ASSERT(IsArray()); return ConstArray(*this); }
+    Array GetArray() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ConstArray GetArray() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
     //!@name Number
     //@{
 
-    int GetInt() const          { RAPIDJSON_ASSERT(data_.f.flags & kIntFlag);   return data_.n.i.i;   }
-    unsigned GetUint() const    { RAPIDJSON_ASSERT(data_.f.flags & kUintFlag);  return data_.n.u.u;   }
-    int64_t GetInt64() const    { RAPIDJSON_ASSERT(data_.f.flags & kInt64Flag); return data_.n.i64; }
-    uint64_t GetUint64() const  { RAPIDJSON_ASSERT(data_.f.flags & kUint64Flag); return data_.n.u64; }
+    int GetInt() const          {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    unsigned GetUint() const    {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    int64_t GetInt64() const    {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    uint64_t GetUint64() const  {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the value as double type.
     /*! \note If the value is 64-bit integer type, it may lose precision. Use \c IsLosslessDouble() to check whether the converison is lossless.
     */
     double GetDouble() const {
-        RAPIDJSON_ASSERT(IsNumber());
-        if ((data_.f.flags & kDoubleFlag) != 0)                return data_.n.d;   // exact type, no conversion.
-        if ((data_.f.flags & kIntFlag) != 0)                   return data_.n.i.i; // int -> double
-        if ((data_.f.flags & kUintFlag) != 0)                  return data_.n.u.u; // unsigned -> double
-        if ((data_.f.flags & kInt64Flag) != 0)                 return static_cast<double>(data_.n.i64); // int64_t -> double (may lose precision)
-        RAPIDJSON_ASSERT((data_.f.flags & kUint64Flag) != 0);  return static_cast<double>(data_.n.u64); // uint64_t -> double (may lose precision)
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the value as float type.
     /*! \note If the value is 64-bit integer type, it may lose precision. Use \c IsLosslessFloat() to check whether the converison is lossless.
     */
     float GetFloat() const {
-        return static_cast<float>(GetDouble());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    GenericValue& SetInt(int i)             { this->~GenericValue(); new (this) GenericValue(i);    return *this; }
-    GenericValue& SetUint(unsigned u)       { this->~GenericValue(); new (this) GenericValue(u);    return *this; }
-    GenericValue& SetInt64(int64_t i64)     { this->~GenericValue(); new (this) GenericValue(i64);  return *this; }
-    GenericValue& SetUint64(uint64_t u64)   { this->~GenericValue(); new (this) GenericValue(u64);  return *this; }
-    GenericValue& SetDouble(double d)       { this->~GenericValue(); new (this) GenericValue(d);    return *this; }
-    GenericValue& SetFloat(float f)         { this->~GenericValue(); new (this) GenericValue(static_cast<double>(f)); return *this; }
+    GenericValue& SetInt(int i)             {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericValue& SetUint(unsigned u)       {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericValue& SetInt64(int64_t i64)     {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericValue& SetUint64(uint64_t u64)   {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericValue& SetDouble(double d)       {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericValue& SetFloat(float f)         {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
     //!@name String
     //@{
 
-    const Ch* GetString() const { RAPIDJSON_ASSERT(IsString()); return DataString(data_); }
+    const Ch* GetString() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the length of string.
     /*! Since rapidjson permits "\\u0000" in the json string, strlen(v.GetString()) may not equal to v.GetStringLength().
     */
-    SizeType GetStringLength() const { RAPIDJSON_ASSERT(IsString()); return DataStringLength(data_); }
+    SizeType GetStringLength() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Set this value as a string without copying source string.
     /*! This version has better performance with supplied length, and also support string containing null character.
@@ -1865,14 +1927,18 @@ public:
         \post IsString() == true && GetString() == s && GetStringLength() == length
         \see SetString(StringRefType)
     */
-    GenericValue& SetString(const Ch* s, SizeType length) { return SetString(StringRef(s, length)); }
+    GenericValue& SetString(const Ch* s, SizeType length) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Set this value as a string without copying source string.
     /*! \param s source string reference
         \return The value itself for fluent API.
         \post IsString() == true && GetString() == s && GetStringLength() == s.length
     */
-    GenericValue& SetString(StringRefType s) { this->~GenericValue(); SetStringRaw(s); return *this; }
+    GenericValue& SetString(StringRefType s) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Set this value as a string by copying from source string.
     /*! This version has better performance with supplied length, and also support string containing null character.
@@ -1882,7 +1948,9 @@ public:
         \return The value itself for fluent API.
         \post IsString() == true && GetString() != s && strcmp(GetString(),s) == 0 && GetStringLength() == length
     */
-    GenericValue& SetString(const Ch* s, SizeType length, Allocator& allocator) { return SetString(StringRef(s, length), allocator); }
+    GenericValue& SetString(const Ch* s, SizeType length, Allocator& allocator) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Set this value as a string by copying from source string.
     /*! \param s source string. 
@@ -1890,7 +1958,9 @@ public:
         \return The value itself for fluent API.
         \post IsString() == true && GetString() != s && strcmp(GetString(),s) == 0 && GetStringLength() == length
     */
-    GenericValue& SetString(const Ch* s, Allocator& allocator) { return SetString(StringRef(s), allocator); }
+    GenericValue& SetString(const Ch* s, Allocator& allocator) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Set this value as a string by copying from source string.
     /*! \param s source string reference
@@ -1898,7 +1968,9 @@ public:
         \return The value itself for fluent API.
         \post IsString() == true && GetString() != s.s && strcmp(GetString(),s) == 0 && GetStringLength() == length
     */
-    GenericValue& SetString(StringRefType s, Allocator& allocator) { this->~GenericValue(); SetStringRaw(s, allocator); return *this; }
+    GenericValue& SetString(StringRefType s, Allocator& allocator) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     //! Set this value as a string by copying from source string.
@@ -1908,7 +1980,9 @@ public:
         \post IsString() == true && GetString() != s.data() && strcmp(GetString(),s.data() == 0 && GetStringLength() == s.size()
         \note Requires the definition of the preprocessor symbol \ref RAPIDJSON_HAS_STDSTRING.
     */
-    GenericValue& SetString(const std::basic_string<Ch>& s, Allocator& allocator) { return SetString(StringRef(s), allocator); }
+    GenericValue& SetString(const std::basic_string<Ch>& s, Allocator& allocator) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //@}
@@ -1921,19 +1995,29 @@ public:
         \tparam T Either \c bool, \c int, \c unsigned, \c int64_t, \c uint64_t, \c double, \c float, \c const \c char*, \c std::basic_string<Ch>
     */
     template <typename T>
-    bool Is() const { return internal::TypeHelper<ValueType, T>::Is(*this); }
+    bool Is() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
-    T Get() const { return internal::TypeHelper<ValueType, T>::Get(*this); }
+    T Get() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename T>
-    T Get() { return internal::TypeHelper<ValueType, T>::Get(*this); }
+    T Get() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
-    ValueType& Set(const T& data) { return internal::TypeHelper<ValueType, T>::Set(*this, data); }
+    ValueType& Set(const T& data) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename T>
-    ValueType& Set(const T& data, AllocatorType& allocator) { return internal::TypeHelper<ValueType, T>::Set(*this, data, allocator); }
+    ValueType& Set(const T& data, AllocatorType& allocator) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //@}
 
@@ -1946,43 +2030,8 @@ public:
     */
     template <typename Handler>
     bool Accept(Handler& handler) const {
-        switch(GetType()) {
-        case kNullType:     return handler.Null();
-        case kFalseType:    return handler.Bool(false);
-        case kTrueType:     return handler.Bool(true);
-
-        case kObjectType:
-            if (RAPIDJSON_UNLIKELY(!handler.StartObject()))
-                return false;
-            for (ConstMemberIterator m = MemberBegin(); m != MemberEnd(); ++m) {
-                RAPIDJSON_ASSERT(m->name.IsString()); // User may change the type of name by MemberIterator.
-                if (RAPIDJSON_UNLIKELY(!handler.Key(m->name.GetString(), m->name.GetStringLength(), (m->name.data_.f.flags & kCopyFlag) != 0)))
-                    return false;
-                if (RAPIDJSON_UNLIKELY(!m->value.Accept(handler)))
-                    return false;
-            }
-            return handler.EndObject(data_.o.size);
-
-        case kArrayType:
-            if (RAPIDJSON_UNLIKELY(!handler.StartArray()))
-                return false;
-            for (ConstValueIterator v = Begin(); v != End(); ++v)
-                if (RAPIDJSON_UNLIKELY(!v->Accept(handler)))
-                    return false;
-            return handler.EndArray(data_.a.size);
-    
-        case kStringType:
-            return handler.String(GetString(), GetStringLength(), (data_.f.flags & kCopyFlag) != 0);
-    
-        default:
-            RAPIDJSON_ASSERT(GetType() == kNumberType);
-            if (IsDouble())         return handler.Double(data_.n.d);
-            else if (IsInt())       return handler.Int(data_.n.i.i);
-            else if (IsUint())      return handler.Uint(data_.n.u.u);
-            else if (IsInt64())     return handler.Int64(data_.n.i64);
-            else                    return handler.Uint64(data_.n.u64);
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     template <typename, typename> friend class GenericValue;
@@ -2052,9 +2101,15 @@ private:
         enum { MaxChars = sizeof(static_cast<Flag*>(0)->payload) / sizeof(Ch), MaxSize = MaxChars - 1, LenPos = MaxSize };
         Ch str[MaxChars];
 
-        inline static bool Usable(SizeType len) { return                       (MaxSize >= len); }
-        inline void     SetLength(SizeType len) { str[LenPos] = static_cast<Ch>(MaxSize -  len); }
-        inline SizeType GetLength() const       { return  static_cast<SizeType>(MaxSize -  str[LenPos]); }
+        inline static bool Usable(SizeType len) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+        inline void     SetLength(SizeType len) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+        inline SizeType GetLength() const       {
+    __builtin_trap() /* STUB: not implemented */;
+}
     };  // at most as many bytes as "String" above => 12 bytes in 32-bit mode, 16 bytes in 64-bit mode
 
     // By using proper binary layout, retrieval of different integer types do not need conversions.
@@ -2105,18 +2160,30 @@ private:
     };  // 16 bytes in 32-bit mode, 24 bytes in 64-bit mode, 16 bytes in 64-bit with RAPIDJSON_48BITPOINTER_OPTIMIZATION
 
     static RAPIDJSON_FORCEINLINE const Ch* DataString(const Data& data) {
-        return (data.f.flags & kInlineStrFlag) ? data.ss.str : RAPIDJSON_GETPOINTER(Ch, data.s.str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     static RAPIDJSON_FORCEINLINE SizeType DataStringLength(const Data& data) {
-        return (data.f.flags & kInlineStrFlag) ? data.ss.GetLength() : data.s.length;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    RAPIDJSON_FORCEINLINE const Ch* GetStringPointer() const { return RAPIDJSON_GETPOINTER(Ch, data_.s.str); }
-    RAPIDJSON_FORCEINLINE const Ch* SetStringPointer(const Ch* str) { return RAPIDJSON_SETPOINTER(Ch, data_.s.str, str); }
-    RAPIDJSON_FORCEINLINE GenericValue* GetElementsPointer() const { return RAPIDJSON_GETPOINTER(GenericValue, data_.a.elements); }
-    RAPIDJSON_FORCEINLINE GenericValue* SetElementsPointer(GenericValue* elements) { return RAPIDJSON_SETPOINTER(GenericValue, data_.a.elements, elements); }
-    RAPIDJSON_FORCEINLINE Member* GetMembersPointer() const { return RAPIDJSON_GETPOINTER(Member, data_.o.members); }
-    RAPIDJSON_FORCEINLINE Member* SetMembersPointer(Member* members) { return RAPIDJSON_SETPOINTER(Member, data_.o.members, members); }
+    RAPIDJSON_FORCEINLINE const Ch* GetStringPointer() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    RAPIDJSON_FORCEINLINE const Ch* SetStringPointer(const Ch* str) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    RAPIDJSON_FORCEINLINE GenericValue* GetElementsPointer() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    RAPIDJSON_FORCEINLINE GenericValue* SetElementsPointer(GenericValue* elements) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    RAPIDJSON_FORCEINLINE Member* GetMembersPointer() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    RAPIDJSON_FORCEINLINE Member* SetMembersPointer(Member* members) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_USE_MEMBERSMAP
 
@@ -2266,218 +2333,74 @@ private:
 #else // !RAPIDJSON_USE_MEMBERSMAP
 
     RAPIDJSON_FORCEINLINE Member* DoAllocMembers(SizeType capacity, Allocator& allocator) {
-        return Malloc<Member>(allocator, capacity);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void DoReserveMembers(SizeType newCapacity, Allocator& allocator) {
-        ObjectData& o = data_.o;
-        if (newCapacity > o.capacity) {
-            Member* newMembers = Realloc<Member>(allocator, GetMembersPointer(), o.capacity, newCapacity);
-            RAPIDJSON_SETPOINTER(Member, o.members, newMembers);
-            o.capacity = newCapacity;
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename SourceAllocator>
     MemberIterator DoFindMember(const GenericValue<Encoding, SourceAllocator>& name) {
-        MemberIterator member = MemberBegin();
-        for ( ; member != MemberEnd(); ++member)
-            if (name.StringEqual(member->name))
-                break;
-        return member;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void DoClearMembers() {
-        for (MemberIterator m = MemberBegin(); m != MemberEnd(); ++m)
-            m->~Member();
-        data_.o.size = 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void DoFreeMembers() {
-        for (MemberIterator m = MemberBegin(); m != MemberEnd(); ++m)
-            m->~Member();
-        Allocator::Free(GetMembersPointer());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #endif // !RAPIDJSON_USE_MEMBERSMAP
 
     void DoAddMember(GenericValue& name, GenericValue& value, Allocator& allocator) {
-        ObjectData& o = data_.o;
-        if (o.size >= o.capacity)
-            DoReserveMembers(o.capacity ? (o.capacity + (o.capacity + 1) / 2) : kDefaultObjectCapacity, allocator);
-        Member* members = GetMembersPointer();
-        Member* m = members + o.size;
-        m->name.RawAssign(name);
-        m->value.RawAssign(value);
-#if RAPIDJSON_USE_MEMBERSMAP
-        Map* &map = GetMap(members);
-        MapIterator* mit = GetMapIterators(map);
-        new (&mit[o.size]) MapIterator(map->insert(MapPair(m->name.data_, o.size)));
-#endif
-        ++o.size;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     MemberIterator DoRemoveMember(MemberIterator m) {
-        ObjectData& o = data_.o;
-        Member* members = GetMembersPointer();
-#if RAPIDJSON_USE_MEMBERSMAP
-        Map* &map = GetMap(members);
-        MapIterator* mit = GetMapIterators(map);
-        SizeType mpos = static_cast<SizeType>(&*m - members);
-        map->erase(DropMapIterator(mit[mpos]));
-#endif
-        MemberIterator last(members + (o.size - 1));
-        if (o.size > 1 && m != last) {
-#if RAPIDJSON_USE_MEMBERSMAP
-            new (&mit[mpos]) MapIterator(DropMapIterator(mit[&*last - members]));
-            mit[mpos]->second = mpos;
-#endif
-            *m = *last; // Move the last one to this place
-        }
-        else {
-            m->~Member(); // Only one left, just destroy
-        }
-        --o.size;
-        return m;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     MemberIterator DoEraseMembers(ConstMemberIterator first, ConstMemberIterator last) {
-        ObjectData& o = data_.o;
-        MemberIterator beg = MemberBegin(),
-                       pos = beg + (first - beg),
-                       end = MemberEnd();
-#if RAPIDJSON_USE_MEMBERSMAP
-        Map* &map = GetMap(GetMembersPointer());
-        MapIterator* mit = GetMapIterators(map);
-#endif
-        for (MemberIterator itr = pos; itr != last; ++itr) {
-#if RAPIDJSON_USE_MEMBERSMAP
-            map->erase(DropMapIterator(mit[itr - beg]));
-#endif
-            itr->~Member();
-        }
-#if RAPIDJSON_USE_MEMBERSMAP
-        if (first != last) {
-            // Move remaining members/iterators
-            MemberIterator next = pos + (last - first);
-            for (MemberIterator itr = pos; next != end; ++itr, ++next) {
-                std::memcpy(static_cast<void*>(&*itr), &*next, sizeof(Member));
-                SizeType mpos = static_cast<SizeType>(itr - beg);
-                new (&mit[mpos]) MapIterator(DropMapIterator(mit[next - beg]));
-                mit[mpos]->second = mpos;
-            }
-        }
-#else
-        std::memmove(static_cast<void*>(&*pos), &*last,
-                     static_cast<size_t>(end - last) * sizeof(Member));
-#endif
-        o.size -= static_cast<SizeType>(last - first);
-        return pos;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename SourceAllocator>
     void DoCopyMembers(const GenericValue<Encoding,SourceAllocator>& rhs, Allocator& allocator, bool copyConstStrings) {
-        RAPIDJSON_ASSERT(rhs.GetType() == kObjectType);
-
-        data_.f.flags = kObjectFlag;
-        SizeType count = rhs.data_.o.size;
-        Member* lm = DoAllocMembers(count, allocator);
-        const typename GenericValue<Encoding,SourceAllocator>::Member* rm = rhs.GetMembersPointer();
-#if RAPIDJSON_USE_MEMBERSMAP
-        Map* &map = GetMap(lm);
-        MapIterator* mit = GetMapIterators(map);
-#endif
-        for (SizeType i = 0; i < count; i++) {
-            new (&lm[i].name) GenericValue(rm[i].name, allocator, copyConstStrings);
-            new (&lm[i].value) GenericValue(rm[i].value, allocator, copyConstStrings);
-#if RAPIDJSON_USE_MEMBERSMAP
-            new (&mit[i]) MapIterator(map->insert(MapPair(lm[i].name.data_, i)));
-#endif
-        }
-        data_.o.size = data_.o.capacity = count;
-        SetMembersPointer(lm);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Initialize this value as array with initial data, without calling destructor.
     void SetArrayRaw(GenericValue* values, SizeType count, Allocator& allocator) {
-        data_.f.flags = kArrayFlag;
-        if (count) {
-            GenericValue* e = static_cast<GenericValue*>(allocator.Malloc(count * sizeof(GenericValue)));
-            SetElementsPointer(e);
-            std::memcpy(static_cast<void*>(e), values, count * sizeof(GenericValue));
-        }
-        else
-            SetElementsPointer(0);
-        data_.a.size = data_.a.capacity = count;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Initialize this value as object with initial data, without calling destructor.
     void SetObjectRaw(Member* members, SizeType count, Allocator& allocator) {
-        data_.f.flags = kObjectFlag;
-        if (count) {
-            Member* m = DoAllocMembers(count, allocator);
-            SetMembersPointer(m);
-            std::memcpy(static_cast<void*>(m), members, count * sizeof(Member));
-#if RAPIDJSON_USE_MEMBERSMAP
-            Map* &map = GetMap(m);
-            MapIterator* mit = GetMapIterators(map);
-            for (SizeType i = 0; i < count; i++) {
-                new (&mit[i]) MapIterator(map->insert(MapPair(m[i].name.data_, i)));
-            }
-#endif
-        }
-        else
-            SetMembersPointer(0);
-        data_.o.size = data_.o.capacity = count;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Initialize this value as constant string, without calling destructor.
     void SetStringRaw(StringRefType s) RAPIDJSON_NOEXCEPT {
-        data_.f.flags = kConstStringFlag;
-        SetStringPointer(s);
-        data_.s.length = s.length;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Initialize this value as copy string with initial data, without calling destructor.
     void SetStringRaw(StringRefType s, Allocator& allocator) {
-        Ch* str = 0;
-        if (ShortString::Usable(s.length)) {
-            data_.f.flags = kShortStringFlag;
-            data_.ss.SetLength(s.length);
-            str = data_.ss.str;
-            std::memmove(str, s, s.length * sizeof(Ch));
-        } else {
-            data_.f.flags = kCopyStringFlag;
-            data_.s.length = s.length;
-            str = static_cast<Ch *>(allocator.Malloc((s.length + 1) * sizeof(Ch)));
-            SetStringPointer(str);
-            std::memcpy(str, s, s.length * sizeof(Ch));
-        }
-        str[s.length] = '\0';
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Assignment without calling destructor
     void RawAssign(GenericValue& rhs) RAPIDJSON_NOEXCEPT {
-        data_ = rhs.data_;
-        // data_.f.flags = rhs.data_.f.flags;
-        rhs.data_.f.flags = kNullFlag;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename SourceAllocator>
     bool StringEqual(const GenericValue<Encoding, SourceAllocator>& rhs) const {
-        RAPIDJSON_ASSERT(IsString());
-        RAPIDJSON_ASSERT(rhs.IsString());
-
-        const SizeType len1 = GetStringLength();
-        const SizeType len2 = rhs.GetStringLength();
-        if(len1 != len2) { return false; }
-
-        const Ch* const str1 = GetString();
-        const Ch* const str2 = rhs.GetString();
-        if(str1 == str2) { return true; } // fast path for constant string
-
-        return (std::memcmp(str1, str2, sizeof(Ch) * len1) == 0);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     Data data_;
 };
@@ -2514,9 +2437,8 @@ public:
     explicit GenericDocument(Type type, Allocator* allocator = 0, size_t stackCapacity = kDefaultStackCapacity, StackAllocator* stackAllocator = 0) :
         GenericValue<Encoding, Allocator>(type),  allocator_(allocator), ownAllocator_(0), stack_(stackAllocator, stackCapacity), parseResult_()
     {
-        if (!allocator_)
-            ownAllocator_ = allocator_ = RAPIDJSON_NEW(Allocator)();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor
     /*! Creates an empty document which type is Null. 
@@ -2527,9 +2449,8 @@ public:
     GenericDocument(Allocator* allocator = 0, size_t stackCapacity = kDefaultStackCapacity, StackAllocator* stackAllocator = 0) : 
         allocator_(allocator), ownAllocator_(0), stack_(stackAllocator, stackCapacity), parseResult_()
     {
-        if (!allocator_)
-            ownAllocator_ = allocator_ = RAPIDJSON_NEW(Allocator)();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     //! Move constructor in C++11
@@ -2561,24 +2482,8 @@ public:
     //! Move assignment in C++11
     GenericDocument& operator=(GenericDocument&& rhs) RAPIDJSON_NOEXCEPT
     {
-        // The cast to ValueType is necessary here, because otherwise it would
-        // attempt to call GenericValue's templated assignment operator.
-        ValueType::operator=(std::forward<ValueType>(rhs));
-
-        // Calling the destructor here would prematurely call stack_'s destructor
-        Destroy();
-
-        allocator_ = rhs.allocator_;
-        ownAllocator_ = rhs.ownAllocator_;
-        stack_ = std::move(rhs.stack_);
-        parseResult_ = rhs.parseResult_;
-
-        rhs.allocator_ = 0;
-        rhs.ownAllocator_ = 0;
-        rhs.parseResult_ = ParseResult();
-
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Exchange the contents of this document with those of another.
@@ -2588,13 +2493,8 @@ public:
         \see GenericValue::Swap
     */
     GenericDocument& Swap(GenericDocument& rhs) RAPIDJSON_NOEXCEPT {
-        ValueType::Swap(rhs);
-        stack_.Swap(rhs.stack_);
-        internal::Swap(allocator_, rhs.allocator_);
-        internal::Swap(ownAllocator_, rhs.ownAllocator_);
-        internal::Swap(parseResult_, rhs.parseResult_);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Allow Swap with ValueType.
     // Refer to Effective C++ 3rd Edition/Item 33: Avoid hiding inherited names.
@@ -2612,7 +2512,9 @@ public:
         \endcode
         \see Swap()
      */
-    friend inline void swap(GenericDocument& a, GenericDocument& b) RAPIDJSON_NOEXCEPT { a.Swap(b); }
+    friend inline void swap(GenericDocument& a, GenericDocument& b) RAPIDJSON_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Populate this document by a generator which produces SAX events.
     /*! \tparam Generator A functor with <tt>bool f(Handler)</tt> prototype.
@@ -2621,13 +2523,8 @@ public:
     */
     template <typename Generator>
     GenericDocument& Populate(Generator& g) {
-        ClearStackOnExit scope(*this);
-        if (g(*this)) {
-            RAPIDJSON_ASSERT(stack_.GetSize() == sizeof(ValueType)); // Got one and only one root object
-            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Move value from stack to document
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //!@name Parse from stream
     //!@{
@@ -2641,16 +2538,8 @@ public:
     */
     template <unsigned parseFlags, typename SourceEncoding, typename InputStream>
     GenericDocument& ParseStream(InputStream& is) {
-        GenericReader<SourceEncoding, Encoding, StackAllocator> reader(
-            stack_.HasAllocator() ? &stack_.GetAllocator() : 0);
-        ClearStackOnExit scope(*this);
-        parseResult_ = reader.template Parse<parseFlags>(is, *this);
-        if (parseResult_) {
-            RAPIDJSON_ASSERT(stack_.GetSize() == sizeof(ValueType)); // Got one and only one root object
-            ValueType::operator=(*stack_.template Pop<ValueType>(1));// Move value from stack to document
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Parse JSON text from an input stream
     /*! \tparam parseFlags Combination of \ref ParseFlag.
@@ -2660,8 +2549,8 @@ public:
     */
     template <unsigned parseFlags, typename InputStream>
     GenericDocument& ParseStream(InputStream& is) {
-        return ParseStream<parseFlags, Encoding, InputStream>(is);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Parse JSON text from an input stream (with \ref kParseDefaultFlags)
     /*! \tparam InputStream Type of input stream, implementing Stream concept
@@ -2670,8 +2559,8 @@ public:
     */
     template <typename InputStream>
     GenericDocument& ParseStream(InputStream& is) {
-        return ParseStream<kParseDefaultFlags, Encoding, InputStream>(is);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     //!@}
 
     //!@name Parse in-place from mutable string
@@ -2684,17 +2573,16 @@ public:
     */
     template <unsigned parseFlags>
     GenericDocument& ParseInsitu(Ch* str) {
-        GenericInsituStringStream<Encoding> s(str);
-        return ParseStream<parseFlags | kParseInsituFlag>(s);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Parse JSON text from a mutable string (with \ref kParseDefaultFlags)
     /*! \param str Mutable zero-terminated string to be parsed.
         \return The document itself for fluent API.
     */
     GenericDocument& ParseInsitu(Ch* str) {
-        return ParseInsitu<kParseDefaultFlags>(str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     //!@}
 
     //!@name Parse from read-only string
@@ -2707,10 +2595,8 @@ public:
     */
     template <unsigned parseFlags, typename SourceEncoding>
     GenericDocument& Parse(const typename SourceEncoding::Ch* str) {
-        RAPIDJSON_ASSERT(!(parseFlags & kParseInsituFlag));
-        GenericStringStream<SourceEncoding> s(str);
-        return ParseStream<parseFlags, SourceEncoding>(s);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Parse JSON text from a read-only string
     /*! \tparam parseFlags Combination of \ref ParseFlag (must not contain \ref kParseInsituFlag).
@@ -2718,49 +2604,44 @@ public:
     */
     template <unsigned parseFlags>
     GenericDocument& Parse(const Ch* str) {
-        return Parse<parseFlags, Encoding>(str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Parse JSON text from a read-only string (with \ref kParseDefaultFlags)
     /*! \param str Read-only zero-terminated string to be parsed.
     */
     GenericDocument& Parse(const Ch* str) {
-        return Parse<kParseDefaultFlags>(str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <unsigned parseFlags, typename SourceEncoding>
     GenericDocument& Parse(const typename SourceEncoding::Ch* str, size_t length) {
-        RAPIDJSON_ASSERT(!(parseFlags & kParseInsituFlag));
-        MemoryStream ms(reinterpret_cast<const char*>(str), length * sizeof(typename SourceEncoding::Ch));
-        EncodedInputStream<SourceEncoding, MemoryStream> is(ms);
-        ParseStream<parseFlags, SourceEncoding>(is);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <unsigned parseFlags>
     GenericDocument& Parse(const Ch* str, size_t length) {
-        return Parse<parseFlags, Encoding>(str, length);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     
     GenericDocument& Parse(const Ch* str, size_t length) {
-        return Parse<kParseDefaultFlags>(str, length);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_STDSTRING
     template <unsigned parseFlags, typename SourceEncoding>
     GenericDocument& Parse(const std::basic_string<typename SourceEncoding::Ch>& str) {
-        // c_str() is constant complexity according to standard. Should be faster than Parse(const char*, size_t)
-        return Parse<parseFlags, SourceEncoding>(str.c_str());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <unsigned parseFlags>
     GenericDocument& Parse(const std::basic_string<Ch>& str) {
-        return Parse<parseFlags, Encoding>(str.c_str());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     GenericDocument& Parse(const std::basic_string<Ch>& str) {
-        return Parse<kParseDefaultFlags>(str);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif // RAPIDJSON_HAS_STDSTRING    
 
     //!@}
@@ -2769,13 +2650,19 @@ public:
     //!@{
 
     //! Whether a parse error has occurred in the last parsing.
-    bool HasParseError() const { return parseResult_.IsError(); }
+    bool HasParseError() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the \ref ParseErrorCode of last parsing.
-    ParseErrorCode GetParseError() const { return parseResult_.Code(); }
+    ParseErrorCode GetParseError() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the position of last parsing error in input, 0 otherwise.
-    size_t GetErrorOffset() const { return parseResult_.Offset(); }
+    size_t GetErrorOffset() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Implicit conversion to get the last parse result
 #ifndef __clang // -Wdocumentation
@@ -2789,22 +2676,27 @@ public:
         \endcode
      */
 #endif
-    operator ParseResult() const { return parseResult_; }
+    operator ParseResult() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //!@}
 
     //! Get the allocator of this document.
     Allocator& GetAllocator() {
-        RAPIDJSON_ASSERT(allocator_);
-        return *allocator_;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the capacity of stack in bytes.
-    size_t GetStackCapacity() const { return stack_.GetCapacity(); }
+    size_t GetStackCapacity() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     // clear stack on any exit from ParseStream, e.g. due to exception
     struct ClearStackOnExit {
-        explicit ClearStackOnExit(GenericDocument& d) : d_(d) {}
+        explicit ClearStackOnExit(GenericDocument& d) : d_(d) {
+    __builtin_trap() /* STUB: not implemented */;
+}
         ~ClearStackOnExit() { d_.ClearStack(); }
     private:
         ClearStackOnExit(const ClearStackOnExit&);
@@ -2818,47 +2710,55 @@ private:
 
 public:
     // Implementation of Handler
-    bool Null() { new (stack_.template Push<ValueType>()) ValueType(); return true; }
-    bool Bool(bool b) { new (stack_.template Push<ValueType>()) ValueType(b); return true; }
-    bool Int(int i) { new (stack_.template Push<ValueType>()) ValueType(i); return true; }
-    bool Uint(unsigned i) { new (stack_.template Push<ValueType>()) ValueType(i); return true; }
-    bool Int64(int64_t i) { new (stack_.template Push<ValueType>()) ValueType(i); return true; }
-    bool Uint64(uint64_t i) { new (stack_.template Push<ValueType>()) ValueType(i); return true; }
-    bool Double(double d) { new (stack_.template Push<ValueType>()) ValueType(d); return true; }
+    bool Null() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Bool(bool b) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Int(int i) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Uint(unsigned i) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Int64(int64_t i) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Uint64(uint64_t i) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Double(double d) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool RawNumber(const Ch* str, SizeType length, bool copy) { 
-        if (copy) 
-            new (stack_.template Push<ValueType>()) ValueType(str, length, GetAllocator());
-        else
-            new (stack_.template Push<ValueType>()) ValueType(str, length);
-        return true;
-    }
+    bool RawNumber(const Ch* str, SizeType length, bool copy) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool String(const Ch* str, SizeType length, bool copy) { 
-        if (copy) 
-            new (stack_.template Push<ValueType>()) ValueType(str, length, GetAllocator());
-        else
-            new (stack_.template Push<ValueType>()) ValueType(str, length);
-        return true;
-    }
+    bool String(const Ch* str, SizeType length, bool copy) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool StartObject() { new (stack_.template Push<ValueType>()) ValueType(kObjectType); return true; }
+    bool StartObject() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     
-    bool Key(const Ch* str, SizeType length, bool copy) { return String(str, length, copy); }
+    bool Key(const Ch* str, SizeType length, bool copy) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool EndObject(SizeType memberCount) {
-        typename ValueType::Member* members = stack_.template Pop<typename ValueType::Member>(memberCount);
-        stack_.template Top<ValueType>()->SetObjectRaw(members, memberCount, GetAllocator());
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool StartArray() { new (stack_.template Push<ValueType>()) ValueType(kArrayType); return true; }
+    bool StartArray() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     
     bool EndArray(SizeType elementCount) {
-        ValueType* elements = stack_.template Pop<ValueType>(elementCount);
-        stack_.template Top<ValueType>()->SetArrayRaw(elements, elementCount, GetAllocator());
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     //! Prohibit copying
@@ -2867,17 +2767,12 @@ private:
     GenericDocument& operator=(const GenericDocument&);
 
     void ClearStack() {
-        if (Allocator::kNeedFree)
-            while (stack_.GetSize() > 0)    // Here assumes all elements in stack array are GenericValue (Member is actually 2 GenericValue objects)
-                (stack_.template Pop<ValueType>(1))->~ValueType();
-        else
-            stack_.Clear();
-        stack_.ShrinkToFit();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void Destroy() {
-        RAPIDJSON_DELETE(ownAllocator_);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static const size_t kDefaultStackCapacity = 1024;
     Allocator* allocator_;
@@ -2910,37 +2805,79 @@ public:
     template <typename, typename>
     friend class GenericValue;
 
-    GenericArray(const GenericArray& rhs) : value_(rhs.value_) {}
-    GenericArray& operator=(const GenericArray& rhs) { value_ = rhs.value_; return *this; }
+    GenericArray(const GenericArray& rhs) : value_(rhs.value_) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericArray& operator=(const GenericArray& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ~GenericArray() {}
 
-    operator ValueType&() const { return value_; }
-    SizeType Size() const { return value_.Size(); }
-    SizeType Capacity() const { return value_.Capacity(); }
-    bool Empty() const { return value_.Empty(); }
-    void Clear() const { value_.Clear(); }
-    ValueType& operator[](SizeType index) const {  return value_[index]; }
-    ValueIterator Begin() const { return value_.Begin(); }
-    ValueIterator End() const { return value_.End(); }
-    GenericArray Reserve(SizeType newCapacity, AllocatorType &allocator) const { value_.Reserve(newCapacity, allocator); return *this; }
-    GenericArray PushBack(ValueType& value, AllocatorType& allocator) const { value_.PushBack(value, allocator); return *this; }
+    operator ValueType&() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SizeType Size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SizeType Capacity() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool Empty() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Clear() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueType& operator[](SizeType index) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueIterator Begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueIterator End() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericArray Reserve(SizeType newCapacity, AllocatorType &allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericArray PushBack(ValueType& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    GenericArray PushBack(ValueType&& value, AllocatorType& allocator) const { value_.PushBack(value, allocator); return *this; }
+    GenericArray PushBack(ValueType&& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif // RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    GenericArray PushBack(StringRefType value, AllocatorType& allocator) const { value_.PushBack(value, allocator); return *this; }
-    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (const GenericArray&)) PushBack(T value, AllocatorType& allocator) const { value_.PushBack(value, allocator); return *this; }
-    GenericArray PopBack() const { value_.PopBack(); return *this; }
-    ValueIterator Erase(ConstValueIterator pos) const { return value_.Erase(pos); }
-    ValueIterator Erase(ConstValueIterator first, ConstValueIterator last) const { return value_.Erase(first, last); }
+    GenericArray PushBack(StringRefType value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (const GenericArray&)) PushBack(T value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericArray PopBack() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueIterator Erase(ConstValueIterator pos) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueIterator Erase(ConstValueIterator first, ConstValueIterator last) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RANGE_FOR
-    ValueIterator begin() const { return value_.Begin(); }
-    ValueIterator end() const { return value_.End(); }
+    ValueIterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    ValueIterator end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
 private:
     GenericArray();
-    GenericArray(ValueType& value) : value_(value) {}
+    GenericArray(ValueType& value) : value_(value) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ValueType& value_;
 };
 
@@ -2966,70 +2903,154 @@ public:
     template <typename, typename>
     friend class GenericValue;
 
-    GenericObject(const GenericObject& rhs) : value_(rhs.value_) {}
-    GenericObject& operator=(const GenericObject& rhs) { value_ = rhs.value_; return *this; }
+    GenericObject(const GenericObject& rhs) : value_(rhs.value_) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject& operator=(const GenericObject& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ~GenericObject() {}
 
-    operator ValueType&() const { return value_; }
-    SizeType MemberCount() const { return value_.MemberCount(); }
-    SizeType MemberCapacity() const { return value_.MemberCapacity(); }
-    bool ObjectEmpty() const { return value_.ObjectEmpty(); }
-    template <typename T> ValueType& operator[](T* name) const { return value_[name]; }
-    template <typename SourceAllocator> ValueType& operator[](const GenericValue<EncodingType, SourceAllocator>& name) const { return value_[name]; }
+    operator ValueType&() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SizeType MemberCount() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SizeType MemberCapacity() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool ObjectEmpty() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename T> ValueType& operator[](T* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename SourceAllocator> ValueType& operator[](const GenericValue<EncodingType, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    ValueType& operator[](const std::basic_string<Ch>& name) const { return value_[name]; }
+    ValueType& operator[](const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    MemberIterator MemberBegin() const { return value_.MemberBegin(); }
-    MemberIterator MemberEnd() const { return value_.MemberEnd(); }
-    GenericObject MemberReserve(SizeType newCapacity, AllocatorType &allocator) const { value_.MemberReserve(newCapacity, allocator); return *this; }
-    bool HasMember(const Ch* name) const { return value_.HasMember(name); }
+    MemberIterator MemberBegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator MemberEnd() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject MemberReserve(SizeType newCapacity, AllocatorType &allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool HasMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    bool HasMember(const std::basic_string<Ch>& name) const { return value_.HasMember(name); }
+    bool HasMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    template <typename SourceAllocator> bool HasMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.HasMember(name); }
-    MemberIterator FindMember(const Ch* name) const { return value_.FindMember(name); }
-    template <typename SourceAllocator> MemberIterator FindMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.FindMember(name); }
+    template <typename SourceAllocator> bool HasMember(const GenericValue<EncodingType, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator FindMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename SourceAllocator> MemberIterator FindMember(const GenericValue<EncodingType, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    MemberIterator FindMember(const std::basic_string<Ch>& name) const { return value_.FindMember(name); }
+    MemberIterator FindMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    GenericObject AddMember(ValueType& name, ValueType& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    GenericObject AddMember(ValueType& name, StringRefType value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
+    GenericObject AddMember(ValueType& name, ValueType& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject AddMember(ValueType& name, StringRefType value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    GenericObject AddMember(ValueType& name, std::basic_string<Ch>& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
+    GenericObject AddMember(ValueType& name, std::basic_string<Ch>& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (ValueType&)) AddMember(ValueType& name, T value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
+    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (ValueType&)) AddMember(ValueType& name, T value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    GenericObject AddMember(ValueType&& name, ValueType&& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    GenericObject AddMember(ValueType&& name, ValueType& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    GenericObject AddMember(ValueType& name, ValueType&& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    GenericObject AddMember(StringRefType name, ValueType&& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
+    GenericObject AddMember(ValueType&& name, ValueType&& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject AddMember(ValueType&& name, ValueType& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject AddMember(ValueType& name, ValueType&& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject AddMember(StringRefType name, ValueType&& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif // RAPIDJSON_HAS_CXX11_RVALUE_REFS
-    GenericObject AddMember(StringRefType name, ValueType& value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    GenericObject AddMember(StringRefType name, StringRefType value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericObject)) AddMember(StringRefType name, T value, AllocatorType& allocator) const { value_.AddMember(name, value, allocator); return *this; }
-    void RemoveAllMembers() { value_.RemoveAllMembers(); }
-    bool RemoveMember(const Ch* name) const { return value_.RemoveMember(name); }
+    GenericObject AddMember(StringRefType name, ValueType& value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    GenericObject AddMember(StringRefType name, StringRefType value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    template <typename T> RAPIDJSON_DISABLEIF_RETURN((internal::OrExpr<internal::IsPointer<T>, internal::IsGenericValue<T> >), (GenericObject)) AddMember(StringRefType name, T value, AllocatorType& allocator) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void RemoveAllMembers() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool RemoveMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    bool RemoveMember(const std::basic_string<Ch>& name) const { return value_.RemoveMember(name); }
+    bool RemoveMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    template <typename SourceAllocator> bool RemoveMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.RemoveMember(name); }
-    MemberIterator RemoveMember(MemberIterator m) const { return value_.RemoveMember(m); }
-    MemberIterator EraseMember(ConstMemberIterator pos) const { return value_.EraseMember(pos); }
-    MemberIterator EraseMember(ConstMemberIterator first, ConstMemberIterator last) const { return value_.EraseMember(first, last); }
-    bool EraseMember(const Ch* name) const { return value_.EraseMember(name); }
+    template <typename SourceAllocator> bool RemoveMember(const GenericValue<EncodingType, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator RemoveMember(MemberIterator m) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator EraseMember(ConstMemberIterator pos) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator EraseMember(ConstMemberIterator first, ConstMemberIterator last) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool EraseMember(const Ch* name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if RAPIDJSON_HAS_STDSTRING
-    bool EraseMember(const std::basic_string<Ch>& name) const { return EraseMember(ValueType(StringRef(name))); }
+    bool EraseMember(const std::basic_string<Ch>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
-    template <typename SourceAllocator> bool EraseMember(const GenericValue<EncodingType, SourceAllocator>& name) const { return value_.EraseMember(name); }
+    template <typename SourceAllocator> bool EraseMember(const GenericValue<EncodingType, SourceAllocator>& name) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RANGE_FOR
-    MemberIterator begin() const { return value_.MemberBegin(); }
-    MemberIterator end() const { return value_.MemberEnd(); }
+    MemberIterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    MemberIterator end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
 private:
     GenericObject();
-    GenericObject(ValueType& value) : value_(value) {}
+    GenericObject(ValueType& value) : value_(value) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ValueType& value_;
 };
 

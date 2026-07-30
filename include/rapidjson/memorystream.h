@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -40,21 +42,37 @@ RAPIDJSON_NAMESPACE_BEGIN
 struct MemoryStream {
     typedef char Ch; // byte
 
-    MemoryStream(const Ch *src, size_t size) : src_(src), begin_(src), end_(src + size), size_(size) {}
+    MemoryStream(const Ch *src, size_t size) : src_(src), begin_(src), end_(src + size), size_(size) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch Peek() const { return RAPIDJSON_UNLIKELY(src_ == end_) ? '\0' : *src_; }
-    Ch Take() { return RAPIDJSON_UNLIKELY(src_ == end_) ? '\0' : *src_++; }
-    size_t Tell() const { return static_cast<size_t>(src_ - begin_); }
+    Ch Peek() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch Take() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t Tell() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch* PutBegin() { RAPIDJSON_ASSERT(false); return 0; }
-    void Put(Ch) { RAPIDJSON_ASSERT(false); }
-    void Flush() { RAPIDJSON_ASSERT(false); }
-    size_t PutEnd(Ch*) { RAPIDJSON_ASSERT(false); return 0; }
+    Ch* PutBegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Put(Ch) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Flush() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t PutEnd(Ch*) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // For encoding detection only.
     const Ch* Peek4() const {
-        return Tell() + 4 <= size_ ? src_ : 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const Ch* src_;     //!< Current read position.
     const Ch* begin_;   //!< Original head of the string.

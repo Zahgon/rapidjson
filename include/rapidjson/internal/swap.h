@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 //
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -31,9 +33,7 @@ namespace internal {
 */
 template <typename T>
 inline void Swap(T& a, T& b) RAPIDJSON_NOEXCEPT {
-    T tmp = a;
-        a = b;
-        b = tmp;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace internal

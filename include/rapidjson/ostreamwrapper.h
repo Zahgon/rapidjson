@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -45,22 +47,34 @@ template <typename StreamType>
 class BasicOStreamWrapper {
 public:
     typedef typename StreamType::char_type Ch;
-    BasicOStreamWrapper(StreamType& stream) : stream_(stream) {}
+    BasicOStreamWrapper(StreamType& stream) : stream_(stream) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void Put(Ch c) {
-        stream_.put(c);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     void Flush() {
-        stream_.flush();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Not implemented
-    char Peek() const { RAPIDJSON_ASSERT(false); return 0; }
-    char Take() { RAPIDJSON_ASSERT(false); return 0; }
-    size_t Tell() const { RAPIDJSON_ASSERT(false); return 0; }
-    char* PutBegin() { RAPIDJSON_ASSERT(false); return 0; }
-    size_t PutEnd(char*) { RAPIDJSON_ASSERT(false); return 0; }
+    char Peek() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    char Take() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t Tell() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    char* PutBegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t PutEnd(char*) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     BasicOStreamWrapper(const BasicOStreamWrapper&);

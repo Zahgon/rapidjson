@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 //
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -108,32 +110,60 @@ struct ParseResult {
     typedef bool (ParseResult::*BooleanType)() const;
 public:
     //! Default constructor, no error.
-    ParseResult() : code_(kParseErrorNone), offset_(0) {}
+    ParseResult() : code_(kParseErrorNone), offset_(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Constructor to set an error.
-    ParseResult(ParseErrorCode code, size_t offset) : code_(code), offset_(offset) {}
+    ParseResult(ParseErrorCode code, size_t offset) : code_(code), offset_(offset) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the error code.
-    ParseErrorCode Code() const { return code_; }
+    ParseErrorCode Code() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Get the error offset, if \ref IsError(), 0 otherwise.
-    size_t Offset() const { return offset_; }
+    size_t Offset() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Explicit conversion to \c bool, returns \c true, iff !\ref IsError().
-    operator BooleanType() const { return !IsError() ? &ParseResult::IsError : NULL; }
+    operator BooleanType() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Whether the result is an error.
-    bool IsError() const { return code_ != kParseErrorNone; }
+    bool IsError() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool operator==(const ParseResult& that) const { return code_ == that.code_; }
-    bool operator==(ParseErrorCode code) const { return code_ == code; }
-    friend bool operator==(ParseErrorCode code, const ParseResult & err) { return code == err.code_; }
+    bool operator==(const ParseResult& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool operator==(ParseErrorCode code) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    friend bool operator==(ParseErrorCode code, const ParseResult & err) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool operator!=(const ParseResult& that) const { return !(*this == that); }
-    bool operator!=(ParseErrorCode code) const { return !(*this == code); }
-    friend bool operator!=(ParseErrorCode code, const ParseResult & err) { return err != code; }
+    bool operator!=(const ParseResult& that) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool operator!=(ParseErrorCode code) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    friend bool operator!=(ParseErrorCode code, const ParseResult & err) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Reset error code.
-    void Clear() { Set(kParseErrorNone); }
+    void Clear() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Update error code and offset.
-    void Set(ParseErrorCode code, size_t offset = 0) { code_ = code; offset_ = offset; }
+    void Set(ParseErrorCode code, size_t offset = 0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     ParseErrorCode code_;

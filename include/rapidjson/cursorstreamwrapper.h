@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 //
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -41,24 +43,23 @@ public:
     typedef typename Encoding::Ch Ch;
 
     CursorStreamWrapper(InputStream& is):
-        GenericStreamWrapper<InputStream, Encoding>(is), line_(1), col_(0) {}
+        GenericStreamWrapper<InputStream, Encoding>(is), line_(1), col_(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // counting line and column number
     Ch Take() {
-        Ch ch = this->is_.Take();
-        if(ch == '\n') {
-            line_ ++;
-            col_ = 0;
-        } else {
-            col_ ++;
-        }
-        return ch;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the error line number, if error exists.
-    size_t GetLine() const { return line_; }
+    size_t GetLine() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Get the error column number, if error exists.
-    size_t GetColumn() const { return col_; }
+    size_t GetColumn() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     size_t line_;   //!< Current Line

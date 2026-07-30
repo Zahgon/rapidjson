@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -83,28 +85,22 @@ concept Allocator {
 class CrtAllocator {
 public:
     static const bool kNeedFree = true;
-    void* Malloc(size_t size) { 
-        if (size) //  behavior of malloc(0) is implementation defined.
-            return RAPIDJSON_MALLOC(size);
-        else
-            return NULL; // standardize to returning NULL.
-    }
+    void* Malloc(size_t size) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     void* Realloc(void* originalPtr, size_t originalSize, size_t newSize) {
-        (void)originalSize;
-        if (newSize == 0) {
-            RAPIDJSON_FREE(originalPtr);
-            return NULL;
-        }
-        return RAPIDJSON_REALLOC(originalPtr, newSize);
-    }
-    static void Free(void *ptr) RAPIDJSON_NOEXCEPT { RAPIDJSON_FREE(ptr); }
+    __builtin_trap() /* STUB: not implemented */;
+}
+    static void Free(void *ptr) RAPIDJSON_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator==(const CrtAllocator&) const RAPIDJSON_NOEXCEPT {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     bool operator!=(const CrtAllocator&) const RAPIDJSON_NOEXCEPT {
-        return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -149,12 +145,12 @@ class MemoryPoolAllocator {
 
     static inline ChunkHeader *GetChunkHead(SharedData *shared)
     {
-        return reinterpret_cast<ChunkHeader*>(reinterpret_cast<uint8_t*>(shared) + SIZEOF_SHARED_DATA);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     static inline uint8_t *GetChunkBuffer(SharedData *shared)
     {
-        return reinterpret_cast<uint8_t*>(shared->chunkHead) + SIZEOF_CHUNK_HEADER;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static const size_t kDefaultChunkCapacity = RAPIDJSON_ALLOCATOR_DEFAULT_CHUNK_CAPACITY; //!< Default chunk capacity.
 
@@ -172,21 +168,8 @@ public:
         baseAllocator_(baseAllocator ? baseAllocator : RAPIDJSON_NEW(BaseAllocator)()),
         shared_(static_cast<SharedData*>(baseAllocator_ ? baseAllocator_->Malloc(SIZEOF_SHARED_DATA + SIZEOF_CHUNK_HEADER) : 0))
     {
-        RAPIDJSON_ASSERT(baseAllocator_ != 0);
-        RAPIDJSON_ASSERT(shared_ != 0);
-        if (baseAllocator) {
-            shared_->ownBaseAllocator = 0;
-        }
-        else {
-            shared_->ownBaseAllocator = baseAllocator_;
-        }
-        shared_->chunkHead = GetChunkHead(shared_);
-        shared_->chunkHead->capacity = 0;
-        shared_->chunkHead->size = 0;
-        shared_->chunkHead->next = 0;
-        shared_->ownBuffer = true;
-        shared_->refcount = 1;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Constructor with user-supplied buffer.
     /*! The user buffer will be used firstly. When it is full, memory pool allocates new chunk with chunk size.
@@ -203,34 +186,20 @@ public:
         baseAllocator_(baseAllocator),
         shared_(static_cast<SharedData*>(AlignBuffer(buffer, size)))
     {
-        RAPIDJSON_ASSERT(size >= SIZEOF_SHARED_DATA + SIZEOF_CHUNK_HEADER);
-        shared_->chunkHead = GetChunkHead(shared_);
-        shared_->chunkHead->capacity = size - SIZEOF_SHARED_DATA - SIZEOF_CHUNK_HEADER;
-        shared_->chunkHead->size = 0;
-        shared_->chunkHead->next = 0;
-        shared_->ownBaseAllocator = 0;
-        shared_->ownBuffer = false;
-        shared_->refcount = 1;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     MemoryPoolAllocator(const MemoryPoolAllocator& rhs) RAPIDJSON_NOEXCEPT :
         chunk_capacity_(rhs.chunk_capacity_),
         baseAllocator_(rhs.baseAllocator_),
         shared_(rhs.shared_)
     {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        ++shared_->refcount;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     MemoryPoolAllocator& operator=(const MemoryPoolAllocator& rhs) RAPIDJSON_NOEXCEPT
     {
-        RAPIDJSON_NOEXCEPT_ASSERT(rhs.shared_->refcount > 0);
-        ++rhs.shared_->refcount;
-        this->~MemoryPoolAllocator();
-        baseAllocator_ = rhs.baseAllocator_;
-        chunk_capacity_ = rhs.chunk_capacity_;
-        shared_ = rhs.shared_;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     MemoryPoolAllocator(MemoryPoolAllocator&& rhs) RAPIDJSON_NOEXCEPT :
@@ -243,14 +212,8 @@ public:
     }
     MemoryPoolAllocator& operator=(MemoryPoolAllocator&& rhs) RAPIDJSON_NOEXCEPT
     {
-        RAPIDJSON_NOEXCEPT_ASSERT(rhs.shared_->refcount > 0);
-        this->~MemoryPoolAllocator();
-        baseAllocator_ = rhs.baseAllocator_;
-        chunk_capacity_ = rhs.chunk_capacity_;
-        shared_ = rhs.shared_;
-        rhs.shared_ = 0;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
     //! Destructor.
@@ -275,112 +238,53 @@ public:
 
     //! Deallocates all memory chunks, excluding the first/user one.
     void Clear() RAPIDJSON_NOEXCEPT {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        for (;;) {
-            ChunkHeader* c = shared_->chunkHead;
-            if (!c->next) {
-                break;
-            }
-            shared_->chunkHead = c->next;
-            baseAllocator_->Free(c);
-        }
-        shared_->chunkHead->size = 0;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Computes the total capacity of allocated memory chunks.
     /*! \return total capacity in bytes.
     */
     size_t Capacity() const RAPIDJSON_NOEXCEPT {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        size_t capacity = 0;
-        for (ChunkHeader* c = shared_->chunkHead; c != 0; c = c->next)
-            capacity += c->capacity;
-        return capacity;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Computes the memory blocks allocated.
     /*! \return total used bytes.
     */
     size_t Size() const RAPIDJSON_NOEXCEPT {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        size_t size = 0;
-        for (ChunkHeader* c = shared_->chunkHead; c != 0; c = c->next)
-            size += c->size;
-        return size;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Whether the allocator is shared.
     /*! \return true or false.
     */
     bool Shared() const RAPIDJSON_NOEXCEPT {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        return shared_->refcount > 1;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Allocates a memory block. (concept Allocator)
     void* Malloc(size_t size) {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        if (!size)
-            return NULL;
-
-        size = RAPIDJSON_ALIGN(size);
-        if (RAPIDJSON_UNLIKELY(shared_->chunkHead->size + size > shared_->chunkHead->capacity))
-            if (!AddChunk(chunk_capacity_ > size ? chunk_capacity_ : size))
-                return NULL;
-
-        void *buffer = GetChunkBuffer(shared_) + shared_->chunkHead->size;
-        shared_->chunkHead->size += size;
-        return buffer;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Resizes a memory block (concept Allocator)
     void* Realloc(void* originalPtr, size_t originalSize, size_t newSize) {
-        if (originalPtr == 0)
-            return Malloc(newSize);
-
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        if (newSize == 0)
-            return NULL;
-
-        originalSize = RAPIDJSON_ALIGN(originalSize);
-        newSize = RAPIDJSON_ALIGN(newSize);
-
-        // Do not shrink if new size is smaller than original
-        if (originalSize >= newSize)
-            return originalPtr;
-
-        // Simply expand it if it is the last allocation and there is sufficient space
-        if (originalPtr == GetChunkBuffer(shared_) + shared_->chunkHead->size - originalSize) {
-            size_t increment = static_cast<size_t>(newSize - originalSize);
-            if (shared_->chunkHead->size + increment <= shared_->chunkHead->capacity) {
-                shared_->chunkHead->size += increment;
-                return originalPtr;
-            }
-        }
-
-        // Realloc process: allocate and copy memory, do not free original buffer.
-        if (void* newBuffer = Malloc(newSize)) {
-            if (originalSize)
-                std::memcpy(newBuffer, originalPtr, originalSize);
-            return newBuffer;
-        }
-        else
-            return NULL;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Frees a memory block (concept Allocator)
-    static void Free(void *ptr) RAPIDJSON_NOEXCEPT { (void)ptr; } // Do nothing
+    static void Free(void *ptr) RAPIDJSON_NOEXCEPT {
+    __builtin_trap() /* STUB: not implemented */;
+} // Do nothing
 
     //! Compare (equality) with another MemoryPoolAllocator
     bool operator==(const MemoryPoolAllocator& rhs) const RAPIDJSON_NOEXCEPT {
-        RAPIDJSON_NOEXCEPT_ASSERT(shared_->refcount > 0);
-        RAPIDJSON_NOEXCEPT_ASSERT(rhs.shared_->refcount > 0);
-        return shared_ == rhs.shared_;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     //! Compare (inequality) with another MemoryPoolAllocator
     bool operator!=(const MemoryPoolAllocator& rhs) const RAPIDJSON_NOEXCEPT {
-        return !operator==(rhs);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     //! Creates a new chunk.
@@ -388,32 +292,13 @@ private:
         \return true if success.
     */
     bool AddChunk(size_t capacity) {
-        if (!baseAllocator_)
-            shared_->ownBaseAllocator = baseAllocator_ = RAPIDJSON_NEW(BaseAllocator)();
-        if (ChunkHeader* chunk = static_cast<ChunkHeader*>(baseAllocator_->Malloc(SIZEOF_CHUNK_HEADER + capacity))) {
-            chunk->capacity = capacity;
-            chunk->size = 0;
-            chunk->next = shared_->chunkHead;
-            shared_->chunkHead = chunk;
-            return true;
-        }
-        else
-            return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static inline void* AlignBuffer(void* buf, size_t &size)
     {
-        RAPIDJSON_NOEXCEPT_ASSERT(buf != 0);
-        const uintptr_t mask = sizeof(void*) - 1;
-        const uintptr_t ubuf = reinterpret_cast<uintptr_t>(buf);
-        if (RAPIDJSON_UNLIKELY(ubuf & mask)) {
-            const uintptr_t abuf = (ubuf + mask) & ~mask;
-            RAPIDJSON_ASSERT(size >= abuf - ubuf);
-            buf = reinterpret_cast<void*>(abuf);
-            size -= abuf - ubuf;
-        }
-        return buf;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     size_t chunk_capacity_;     //!< The minimum capacity of chunk when they are allocated.
     BaseAllocator* baseAllocator_;  //!< base allocator for allocating memory chunks.
@@ -434,20 +319,19 @@ namespace internal {
 template<typename T, typename A>
 inline T* Realloc(A& a, T* old_p, size_t old_n, size_t new_n)
 {
-    RAPIDJSON_NOEXCEPT_ASSERT(old_n <= (std::numeric_limits<size_t>::max)() / sizeof(T) && new_n <= (std::numeric_limits<size_t>::max)() / sizeof(T));
-    return static_cast<T*>(a.Realloc(old_p, old_n * sizeof(T), new_n * sizeof(T)));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T, typename A>
 inline T *Malloc(A& a, size_t n = 1)
 {
-    return Realloc<T, A>(a, NULL, 0, n);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T, typename A>
 inline void Free(A& a, T *p, size_t n = 1)
 {
-    static_cast<void>(Realloc<T, A>(a, p, n, 0));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifdef __GNUC__
@@ -472,18 +356,24 @@ public:
     StdAllocator() RAPIDJSON_NOEXCEPT :
         allocator_type(),
         baseAllocator_()
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     StdAllocator(const StdAllocator& rhs) RAPIDJSON_NOEXCEPT :
         allocator_type(rhs),
         baseAllocator_(rhs.baseAllocator_)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename U>
     StdAllocator(const StdAllocator<U, BaseAllocator>& rhs) RAPIDJSON_NOEXCEPT :
         allocator_type(rhs),
         baseAllocator_(rhs.baseAllocator_)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     StdAllocator(StdAllocator&& rhs) RAPIDJSON_NOEXCEPT :
@@ -500,7 +390,9 @@ public:
     StdAllocator(const BaseAllocator& baseAllocator) RAPIDJSON_NOEXCEPT :
         allocator_type(),
         baseAllocator_(baseAllocator)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ~StdAllocator() RAPIDJSON_NOEXCEPT
     { }
@@ -524,27 +416,27 @@ public:
 
     pointer address(reference r) const RAPIDJSON_NOEXCEPT
     {
-        return std::addressof(r);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     const_pointer address(const_reference r) const RAPIDJSON_NOEXCEPT
     {
-        return std::addressof(r);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     size_type max_size() const RAPIDJSON_NOEXCEPT
     {
-        return traits_type::max_size(*this);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <typename ...Args>
     void construct(pointer p, Args&&... args)
     {
-        traits_type::construct(*this, p, std::forward<Args>(args)...);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     void destroy(pointer p)
     {
-        traits_type::destroy(*this, p);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #else // !RAPIDJSON_HAS_CXX11
 
@@ -579,22 +471,22 @@ public:
     template <typename U>
     U* allocate(size_type n = 1, const void* = 0)
     {
-        return RAPIDJSON_NAMESPACE::Malloc<U>(baseAllocator_, n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     template <typename U>
     void deallocate(U* p, size_type n = 1)
     {
-        RAPIDJSON_NAMESPACE::Free<U>(baseAllocator_, p, n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     pointer allocate(size_type n = 1, const void* = 0)
     {
-        return allocate<value_type>(n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     void deallocate(pointer p, size_type n = 1)
     {
-        deallocate<value_type>(p, n);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11
     using is_always_equal = std::is_empty<BaseAllocator>;
@@ -603,29 +495,29 @@ public:
     template<typename U>
     bool operator==(const StdAllocator<U, BaseAllocator>& rhs) const RAPIDJSON_NOEXCEPT
     {
-        return baseAllocator_ == rhs.baseAllocator_;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     template<typename U>
     bool operator!=(const StdAllocator<U, BaseAllocator>& rhs) const RAPIDJSON_NOEXCEPT
     {
-        return !operator==(rhs);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! rapidjson Allocator concept
     static const bool kNeedFree = BaseAllocator::kNeedFree;
     static const bool kRefCounted = internal::IsRefCounted<BaseAllocator>::Value;
     void* Malloc(size_t size)
     {
-        return baseAllocator_.Malloc(size);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     void* Realloc(void* originalPtr, size_t originalSize, size_t newSize)
     {
-        return baseAllocator_.Realloc(originalPtr, originalSize, newSize);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
     static void Free(void *ptr) RAPIDJSON_NOEXCEPT
     {
-        BaseAllocator::Free(ptr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     template <typename, typename>
@@ -647,24 +539,32 @@ public:
     StdAllocator() RAPIDJSON_NOEXCEPT :
         allocator_type(),
         baseAllocator_()
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     StdAllocator(const StdAllocator& rhs) RAPIDJSON_NOEXCEPT :
         allocator_type(rhs),
         baseAllocator_(rhs.baseAllocator_)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<typename U>
     StdAllocator(const StdAllocator<U, BaseAllocator>& rhs) RAPIDJSON_NOEXCEPT :
         allocator_type(rhs),
         baseAllocator_(rhs.baseAllocator_)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /* implicit */
     StdAllocator(const BaseAllocator& baseAllocator) RAPIDJSON_NOEXCEPT :
         allocator_type(),
         baseAllocator_(baseAllocator)
-    { }
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ~StdAllocator() RAPIDJSON_NOEXCEPT
     { }

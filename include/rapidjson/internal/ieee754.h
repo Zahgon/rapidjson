@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -22,40 +24,66 @@ namespace internal {
 
 class Double {
 public:
-    Double() {}
-    Double(double d) : d_(d) {}
-    Double(uint64_t u) : u_(u) {}
+    Double() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Double(double d) : d_(d) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Double(uint64_t u) : u_(u) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    double Value() const { return d_; }
-    uint64_t Uint64Value() const { return u_; }
+    double Value() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    uint64_t Uint64Value() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     double NextPositiveDouble() const {
-        RAPIDJSON_ASSERT(!Sign());
-        return Double(u_ + 1).Value();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool Sign() const { return (u_ & kSignMask) != 0; }
-    uint64_t Significand() const { return u_ & kSignificandMask; }
-    int Exponent() const { return static_cast<int>(((u_ & kExponentMask) >> kSignificandSize) - kExponentBias); }
+    bool Sign() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    uint64_t Significand() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    int Exponent() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    bool IsNan() const { return (u_ & kExponentMask) == kExponentMask && Significand() != 0; }
-    bool IsInf() const { return (u_ & kExponentMask) == kExponentMask && Significand() == 0; }
-    bool IsNanOrInf() const { return (u_ & kExponentMask) == kExponentMask; }
-    bool IsNormal() const { return (u_ & kExponentMask) != 0 || Significand() == 0; }
-    bool IsZero() const { return (u_ & (kExponentMask | kSignificandMask)) == 0; }
+    bool IsNan() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsInf() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsNanOrInf() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsNormal() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool IsZero() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    uint64_t IntegerSignificand() const { return IsNormal() ? Significand() | kHiddenBit : Significand(); }
-    int IntegerExponent() const { return (IsNormal() ? Exponent() : kDenormalExponent) - kSignificandSize; }
-    uint64_t ToBias() const { return (u_ & kSignMask) ? ~u_ + 1 : u_ | kSignMask; }
+    uint64_t IntegerSignificand() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    int IntegerExponent() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    uint64_t ToBias() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static int EffectiveSignificandSize(int order) {
-        if (order >= -1021)
-            return 53;
-        else if (order <= -1074)
-            return 0;
-        else
-            return order + 1074;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     static const int kSignificandSize = 52;

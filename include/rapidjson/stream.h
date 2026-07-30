@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 //
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -82,22 +84,19 @@ struct StreamTraits {
 //! Reserve n characters for writing to a stream.
 template<typename Stream>
 inline void PutReserve(Stream& stream, size_t count) {
-    (void)stream;
-    (void)count;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Write character to a stream, presuming buffer is reserved.
 template<typename Stream>
 inline void PutUnsafe(Stream& stream, typename Stream::Ch c) {
-    stream.Put(c);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Put N copies of a character to a stream.
 template<typename Stream, typename Ch>
 inline void PutN(Stream& stream, Ch c, size_t n) {
-    PutReserve(stream, n);
-    for (size_t i = 0; i < n; i++)
-        PutUnsafe(stream, c);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -119,22 +118,44 @@ template <typename InputStream, typename Encoding = UTF8<> >
 class GenericStreamWrapper {
 public:
     typedef typename Encoding::Ch Ch;
-    GenericStreamWrapper(InputStream& is): is_(is) {}
+    GenericStreamWrapper(InputStream& is): is_(is) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch Peek() const { return is_.Peek(); }
-    Ch Take() { return is_.Take(); }
-    size_t Tell() { return is_.Tell(); }
-    Ch* PutBegin() { return is_.PutBegin(); }
-    void Put(Ch ch) { is_.Put(ch); }
-    void Flush() { is_.Flush(); }
-    size_t PutEnd(Ch* ch) { return is_.PutEnd(ch); }
+    Ch Peek() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch Take() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t Tell() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch* PutBegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Put(Ch ch) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Flush() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t PutEnd(Ch* ch) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // wrapper for MemoryStream
-    const Ch* Peek4() const { return is_.Peek4(); }
+    const Ch* Peek4() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // wrapper for AutoUTFInputStream
-    UTFType GetType() const { return is_.GetType(); }
-    bool HasBOM() const { return is_.HasBOM(); }
+    UTFType GetType() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    bool HasBOM() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
     InputStream& is_;
@@ -154,16 +175,32 @@ template <typename Encoding>
 struct GenericStringStream {
     typedef typename Encoding::Ch Ch;
 
-    GenericStringStream(const Ch *src) : src_(src), head_(src) {}
+    GenericStringStream(const Ch *src) : src_(src), head_(src) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch Peek() const { return *src_; }
-    Ch Take() { return *src_++; }
-    size_t Tell() const { return static_cast<size_t>(src_ - head_); }
+    Ch Peek() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch Take() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t Tell() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch* PutBegin() { RAPIDJSON_ASSERT(false); return 0; }
-    void Put(Ch) { RAPIDJSON_ASSERT(false); }
-    void Flush() { RAPIDJSON_ASSERT(false); }
-    size_t PutEnd(Ch*) { RAPIDJSON_ASSERT(false); return 0; }
+    Ch* PutBegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Put(Ch) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Flush() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t PutEnd(Ch*) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const Ch* src_;     //!< Current read position.
     const Ch* head_;    //!< Original head of the string.
@@ -188,22 +225,42 @@ template <typename Encoding>
 struct GenericInsituStringStream {
     typedef typename Encoding::Ch Ch;
 
-    GenericInsituStringStream(Ch *src) : src_(src), dst_(0), head_(src) {}
+    GenericInsituStringStream(Ch *src) : src_(src), dst_(0), head_(src) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Read
-    Ch Peek() { return *src_; }
-    Ch Take() { return *src_++; }
-    size_t Tell() { return static_cast<size_t>(src_ - head_); }
+    Ch Peek() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch Take() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t Tell() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Write
-    void Put(Ch c) { RAPIDJSON_ASSERT(dst_ != 0); *dst_++ = c; }
+    void Put(Ch c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch* PutBegin() { return dst_ = src_; }
-    size_t PutEnd(Ch* begin) { return static_cast<size_t>(dst_ - begin); }
-    void Flush() {}
+    Ch* PutBegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    size_t PutEnd(Ch* begin) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Flush() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    Ch* Push(size_t count) { Ch* begin = dst_; dst_ += count; return begin; }
-    void Pop(size_t count) { dst_ -= count; }
+    Ch* Push(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Pop(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     Ch* src_;
     Ch* dst_;

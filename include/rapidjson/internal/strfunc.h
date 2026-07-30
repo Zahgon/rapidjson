@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -29,20 +31,17 @@ namespace internal {
 */
 template <typename Ch>
 inline SizeType StrLen(const Ch* s) {
-    RAPIDJSON_ASSERT(s != 0);
-    const Ch* p = s;
-    while (*p) ++p;
-    return SizeType(p - s);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline SizeType StrLen(const char* s) {
-    return SizeType(std::strlen(s));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline SizeType StrLen(const wchar_t* s) {
-    return SizeType(std::wcslen(s));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Custom strcmpn() which works on different character types.
@@ -53,28 +52,13 @@ inline SizeType StrLen(const wchar_t* s) {
 */
 template<typename Ch>
 inline int StrCmp(const Ch* s1, const Ch* s2) {
-    RAPIDJSON_ASSERT(s1 != 0);
-    RAPIDJSON_ASSERT(s2 != 0);
-    while(*s1 && (*s1 == *s2)) { s1++; s2++; }
-    return static_cast<unsigned>(*s1) < static_cast<unsigned>(*s2) ? -1 : static_cast<unsigned>(*s1) > static_cast<unsigned>(*s2);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Returns number of code points in a encoded string.
 template<typename Encoding>
 bool CountStringCodePoint(const typename Encoding::Ch* s, SizeType length, SizeType* outCount) {
-    RAPIDJSON_ASSERT(s != 0);
-    RAPIDJSON_ASSERT(outCount != 0);
-    GenericStringStream<Encoding> is(s);
-    const typename Encoding::Ch* end = s + length;
-    SizeType count = 0;
-    while (is.src_ < end) {
-        unsigned codepoint;
-        if (!Encoding::Decode(is, &codepoint))
-            return false;
-        count++;
-    }
-    *outCount = count;
-    return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace internal

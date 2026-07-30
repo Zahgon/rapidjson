@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 // Tencent is pleased to support the open source community by making RapidJSON available.
 // 
 // Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.
@@ -42,47 +44,60 @@ class GenericStringBuffer {
 public:
     typedef typename Encoding::Ch Ch;
 
-    GenericStringBuffer(Allocator* allocator = 0, size_t capacity = kDefaultCapacity) : stack_(allocator, capacity) {}
+    GenericStringBuffer(Allocator* allocator = 0, size_t capacity = kDefaultCapacity) : stack_(allocator, capacity) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     GenericStringBuffer(GenericStringBuffer&& rhs) : stack_(std::move(rhs.stack_)) {}
     GenericStringBuffer& operator=(GenericStringBuffer&& rhs) {
-        if (&rhs != this)
-            stack_ = std::move(rhs.stack_);
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 #endif
 
-    void Put(Ch c) { *stack_.template Push<Ch>() = c; }
-    void PutUnsafe(Ch c) { *stack_.template PushUnsafe<Ch>() = c; }
-    void Flush() {}
+    void Put(Ch c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void PutUnsafe(Ch c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Flush() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    void Clear() { stack_.Clear(); }
+    void Clear() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     void ShrinkToFit() {
-        // Push and pop a null terminator. This is safe.
-        *stack_.template Push<Ch>() = '\0';
-        stack_.ShrinkToFit();
-        stack_.template Pop<Ch>(1);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    void Reserve(size_t count) { stack_.template Reserve<Ch>(count); }
-    Ch* Push(size_t count) { return stack_.template Push<Ch>(count); }
-    Ch* PushUnsafe(size_t count) { return stack_.template PushUnsafe<Ch>(count); }
-    void Pop(size_t count) { stack_.template Pop<Ch>(count); }
+    void Reserve(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch* Push(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Ch* PushUnsafe(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    void Pop(size_t count) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     const Ch* GetString() const {
-        // Push and pop a null terminator. This is safe.
-        *stack_.template Push<Ch>() = '\0';
-        stack_.template Pop<Ch>(1);
-
-        return stack_.template Bottom<Ch>();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the size of string in bytes in the string buffer.
-    size_t GetSize() const { return stack_.GetSize(); }
+    size_t GetSize() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     //! Get the length of string in Ch in the string buffer.
-    size_t GetLength() const { return stack_.GetSize() / sizeof(Ch); }
+    size_t GetLength() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static const size_t kDefaultCapacity = 256;
     mutable internal::Stack<Allocator> stack_;
@@ -98,18 +113,18 @@ typedef GenericStringBuffer<UTF8<> > StringBuffer;
 
 template<typename Encoding, typename Allocator>
 inline void PutReserve(GenericStringBuffer<Encoding, Allocator>& stream, size_t count) {
-    stream.Reserve(count);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename Encoding, typename Allocator>
 inline void PutUnsafe(GenericStringBuffer<Encoding, Allocator>& stream, typename Encoding::Ch c) {
-    stream.PutUnsafe(c);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 //! Implement specialized version of PutN() with memset() for better performance.
 template<>
 inline void PutN(GenericStringBuffer<UTF8<> >& stream, char c, size_t n) {
-    std::memset(stream.stack_.Push<char>(n), c, n * sizeof(c));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 RAPIDJSON_NAMESPACE_END
